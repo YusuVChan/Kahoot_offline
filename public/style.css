@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #2F004F; color: #333; transition: background-color 0.3s, color 0.3s; min-height: 100vh; }
+header { background-color: rgba(255,255,255,0.1); color: white; padding: 1.5rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+h1.judul_game { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 2.5rem; letter-spacing: -1px; }
+
+main { padding: 2rem; max-width: 1000px; margin: 0 auto; }
+section { background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+h1, h2, h3 { margin-bottom: 1rem; }
+
+.tombol { padding: 10px 20px; font-size: 1rem; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: opacity 0.2s; }
+.tombol:hover { opacity: 0.8; }
+.tombol_mulai { background-color: #28a745; color: white; font-size: 1.2rem; }
+.tombol_berhenti { background-color: #dc3545; color: white; font-size: 1.2rem; }
+.tombol_tambah { background-color: #007bff; color: white; }
+.tombol_hapus { background-color: #dc3545; color: white; padding: 5px 10px; font-size: 0.9rem;}
+.tombol_edit { background-color: #ffc107; color: black; padding: 5px 10px; font-size: 0.9rem;}
+
+.form_admin { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.grup_input { display: flex; flex-direction: column; background: #f4f4f4; padding: 10px; border-radius: 5px; border: 1px solid #ddd; }
+.grup_input.penuh { grid-column: span 2; background: none; border: none; padding: 0; }
+.input_teks, .input_pilihan { padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px; width: 100%; }
+.daftar_soal { list-style: none; margin-top: 20px; }
+.item_soal { display: flex; justify-content: space-between; align-items: center; padding: 15px; border: 1px solid #eee; border-radius: 5px; margin-bottom: 10px; background-color: #f9f9f9; }
+.aksi_soal { display: flex; gap: 10px; }
+
+.judul_pertanyaan { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 2rem; text-align: center; }
+.warna_merah { background-color: #FF3A20; } .warna_biru { background-color: #06BEE1; } .warna_kuning { background-color: #F49F0A; } .warna_hijau { background-color: #6BD425; }
+
+/* PERUBAHAN LAYOUT HOST 2x2 CENTERED & GAMBAR OPSI */
+.kontainer_opsi { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    margin: 20px auto 0 auto; /* Centered horizontal */
+    max-width: 900px; /* Batasan lebar agar tidak terlalu melar */
+}
+.kotak_opsi { 
+    padding: 20px; 
+    font-size: 1.5rem; 
+    color: white; 
+    font-weight: bold; 
+    border-radius: 8px; 
+    text-align: center; 
+    box-shadow: 0px 4px 0px rgba(0,0,0,0.2); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+}
+.gambar_opsi {
+    max-width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    margin-top: 15px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.8); /* Background putih transparan agar gambar PNG terlihat */
+    padding: 5px;
+}
+
+.teks_timer { font-size: 2rem; font-weight: bold; color: #FF3A20; margin: 15px 0; text-align: center;}
+.gambar_soal { max-height: 300px; width: auto; border-radius: 8px; display: block; margin: 10px auto; }
+.layar_sembunyi { display: none !important; }
+.layar_tampil { display: block; }
+.layar_flex { display: flex !important; }
+
+/* Podium / Apresiasi Styles */
+.podium_container { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: transparent; color: white; box-shadow: none; text-align: center; min-height: 60vh; }
+.podium_title { font-family: 'Montserrat', sans-serif; font-size: 3.5rem; margin-bottom: 30px; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); color: #F49F0A; }
+.podium_list { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 600px; }
+.podium_item { background-color: rgba(255,255,255,0.15); padding: 15px 25px; border-radius: 10px; font-size: 1.8rem; font-weight: bold; display: flex; justify-content: space-between; align-items: center; border-left: 10px solid #ccc; }
+.podium_item.rank-1 { border-left-color: #FFD700; transform: scale(1.05); background-color: rgba(255,215,0,0.2); } .podium_item.rank-2 { border-left-color: #C0C0C0; } .podium_item.rank-3 { border-left-color: #CD7F32; }
+
+/* Spesifik Player */
+.layar_tengah { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 80px); padding: 20px; }
+.kontainer_opsi_player { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; width: 100%; max-width: 600px; height: 35vh; min-height: 250px; margin: 0 auto; }
+.tombol_opsi_player { width: 100%; height: 100%; border: none; border-radius: 4px; cursor: pointer; color: transparent; box-shadow: inset 0 -5px 0 rgba(0,0,0,0.15); transition: transform 0.1s, box-shadow 0.1s; }
+.tombol_opsi_player::after { content: ''; display: block; margin: 0 auto; background-color: white; }
+#btnMerah::after { width: 0; height: 0; border-left: 30px solid transparent; border-right: 30px solid transparent; border-bottom: 50px solid white; background: transparent;}
+#btnBiru::after { width: 45px; height: 45px; transform: rotate(45deg); }
+#btnKuning::after { width: 50px; height: 50px; border-radius: 50%; }
+#btnHijau::after { width: 45px; height: 45px; }
+.tombol_opsi_player:active { transform: translateY(4px); box-shadow: inset 0 -1px 0 rgba(0,0,0,0.15); }
+.tombol_opsi_player:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.panel_putih_tengah { background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); text-align: center; width: 100%; max-width: 400px; }

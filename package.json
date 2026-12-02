@@ -1,0 +1,13 @@
+{
+  "name": "kahoot-lokal-v10",
+  "version": "10.0.0",
+  "description": "Kahoot Clone Local LAN with Option Images and Centered Host Grid",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  }
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Host Kahoot Lokal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        #panelLobby { background-color: #2F004F; color: white; min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: 2rem; text-align: center; }
+        .judul_lobby { font-family: 'Montserrat', sans-serif; font-size: 3rem; margin-bottom: 0.5rem; }
+        .instruksi_lobby { font-size: 1.5rem; margin-bottom: 2rem; opacity: 0.9; }
+        .daftar_pemain_lobby { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; width: 100%; max-width: 800px; }
+        .nama_pemain { background-color: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 5px; font-weight: bold; font-size: 1.2rem; animation: muncul 0.3s ease-out; color: white;}
+        @keyframes muncul { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <header id="headerAdmin"><h1 class="judul_game">Kahoot! Host Panel</h1></header>
+    <main style="max-width: 1200px;">
+        
+        <section id="panelAdmin">
+            <h2>Manajemen Soal (CRUD - Tersimpan Permanen)</h2>
+            <form id="formSoal" class="form_admin">
+                <input type="hidden" id="inputId">
+                <div class="grup_input penuh" style="background:none; border:none;"><label>Pertanyaan:</label><textarea id="inputTeks" class="input_teks" rows="2" required></textarea></div>
+                <div class="grup_input penuh" style="background:none; border:none;"><label>URL Gambar Utama Soal:</label><input type="text" id="inputGambar" class="input_teks"></div>
+                
+                <div class="grup_input"><label>🔴 Merah:</label><input type="text" id="optMerah" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgMerah" class="input_teks" placeholder="URL Gambar Merah (Opsional)"></div>
+                <div class="grup_input"><label>🔷 Biru:</label><input type="text" id="optBiru" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgBiru" class="input_teks" placeholder="URL Gambar Biru (Opsional)"></div>
+                <div class="grup_input"><label>🟡 Kuning:</label><input type="text" id="optKuning" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgKuning" class="input_teks" placeholder="URL Gambar Kuning (Opsional)"></div>
+                <div class="grup_input"><label>🟩 Hijau:</label><input type="text" id="optHijau" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgHijau" class="input_teks" placeholder="URL Gambar Hijau (Opsional)"></div>
+                
+                <div class="grup_input" style="background:none; border:none;"><label>Jawaban Benar:</label><select id="inputJawabanBenar" class="input_pilihan"><option value="Merah">Merah</option><option value="Biru">Biru</option><option value="Kuning">Kuning</option><option value="Hijau">Hijau</option></select></div>
+                <div class="grup_input" style="background:none; border:none;"><label>Waktu Baca (s):</label><input type="number" id="inputWaktuBaca" class="input_teks" value="5" min="1" required></div>
+                <div class="grup_input" style="background:none; border:none;"><label>Waktu Jawab (s):</label><input type="number" id="inputWaktuJawab" class="input_teks" value="15" min="5" required></div>
+                
+                <div class="grup_input penuh" style="background:none; border:none;"><button type="submit" class="tombol tombol_tambah">Simpan Soal Permanen</button></div>
+            </form>
+            <h3>Daftar Soal</h3>
+            <ul id="daftarSoalData" class="daftar_soal"></ul><br>
+            <button id="btnBukaLobby" class="tombol tombol_mulai" style="width: 100%; padding: 15px; font-size: 1.5rem;">▶ Buka Lobby & Tampilkan ke Proyektor</button>
+        </section>
+
+        <section id="panelLobby" class="layar_sembunyi">
+            <h1 class="judul_lobby">Siap Bermain?</h1>
+            <p class="instruksi_lobby">Buka browser di HP/Laptop dan masukkan nama Anda untuk bergabung!</p>
+            <div id="jumlahPemain" style="font-size: 1.5rem; margin-bottom: 20px; font-weight: bold;">0 Pemain Bergabung</div>
+            <div id="listNamaPemain" class="daftar_pemain_lobby"></div>
+            <div style="margin-top: 40px; display: flex; gap: 10px;">
+                <button id="btnKembaliAdmin" class="tombol" style="background-color: rgba(255,255,255,0.2); color: white;">Kembali Edit Soal</button>
+                <button id="btnMulaiGame" class="tombol tombol_mulai" style="font-size: 1.5rem; padding: 15px 30px;">Mulai Game Sekarang!</button>
+            </div>
+        </section>
+
+        <section id="panelGame" class="layar_sembunyi" style="background: white;">
+            <h2 id="teksStatusGame" style="text-align: center; color: #666;">Menunggu Permainan Dimulai...</h2>
+            <h3 id="teksPertanyaanLive" class="judul_pertanyaan"></h3>
+            <img id="gambarSoalLive" class="gambar_soal layar_sembunyi" src="" alt="Gambar Soal Utama">
+            <div id="statusTimer" class="teks_timer"></div>
+            
+            <div id="opsiJawabanLive" class="kontainer_opsi layar_sembunyi">
+                <div class="kotak_opsi warna_merah">
+                    <div>▲ <span id="lblMerah"></span></div>
+                    <img id="gmbMerah" class="gambar_opsi layar_sembunyi" src="">
+                </div>
+                <div class="kotak_opsi warna_biru">
+                    <div>◆ <span id="lblBiru"></span></div>
+                    <img id="gmbBiru" class="gambar_opsi layar_sembunyi" src="">
+                </div>
+                <div class="kotak_opsi warna_kuning">
+                    <div>● <span id="lblKuning"></span></div>
+                    <img id="gmbKuning" class="gambar_opsi layar_sembunyi" src="">
+                </div>
+                <div class="kotak_opsi warna_hijau">
+                    <div>■ <span id="lblHijau"></span></div>
+                    <img id="gmbHijau" class="gambar_opsi layar_sembunyi" src="">
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align:center;">
+                <button id="btnLanjutSoal" class="tombol tombol_mulai layar_sembunyi">Lanjut Soal Berikutnya</button>
+                <button id="btnHentiPaksa" class="tombol tombol_berhenti">Henti Paksa & Kembali</button>
+            </div>
+            <hr style="margin: 20px 0;">
+            <h3>Leaderboard Sementara</h3><ul id="listPemain" class="daftar_soal"></ul>
+        </section>
+
+        <!-- PANEL BARU: PODIUM AKHIR GAME -->
+        <section id="panelPodium" class="podium_container layar_sembunyi">
+            <h1 class="podium_title">🏆 Klasemen Akhir 🏆</h1>
+            <div id="podiumList" class="podium_list"></div>
+            <button id="btnSelesaiGame" class="tombol" style="margin-top: 40px; background-color: rgba(255,255,255,0.2); color: white; padding: 10px 30px; font-size: 1.2rem;">Tutup & Kembali ke Admin</button>
+        </section>
+    </main>
+
+    <script>
+        const socket = io();
+        let dbQuestions = [], visualCountdown;
+        
+        const panelAdmin = document.getElementById('panelAdmin'), panelLobby = document.getElementById('panelLobby'), panelGame = document.getElementById('panelGame'), panelPodium = document.getElementById('panelPodium'), headerAdmin = document.getElementById('headerAdmin');
+        const formSoal = document.getElementById('formSoal'), daftarSoalData = document.getElementById('daftarSoalData'), listNamaPemain = document.getElementById('listNamaPemain'), jumlahPemain = document.getElementById('jumlahPemain'), podiumList = document.getElementById('podiumList');
+        const btnBukaLobby = document.getElementById('btnBukaLobby'), btnKembaliAdmin = document.getElementById('btnKembaliAdmin'), btnMulaiGame = document.getElementById('btnMulaiGame'), btnLanjutSoal = document.getElementById('btnLanjutSoal'), btnHentiPaksa = document.getElementById('btnHentiPaksa'), btnSelesaiGame = document.getElementById('btnSelesaiGame');
+        
+        socket.on('update-question-list', (questions) => { dbQuestions = questions; renderDaftarSoal(); });
+        formSoal.addEventListener('submit', (e) => {
+            e.preventDefault();
+            socket.emit('save-question', {
+                id: document.getElementById('inputId').value || null,
+                text: document.getElementById('inputTeks').value, image: document.getElementById('inputGambar').value,
+                optMerah: document.getElementById('optMerah').value, imgMerah: document.getElementById('imgMerah').value,
+                optBiru: document.getElementById('optBiru').value, imgBiru: document.getElementById('imgBiru').value,
+                optKuning: document.getElementById('optKuning').value, imgKuning: document.getElementById('imgKuning').value,
+                optHijau: document.getElementById('optHijau').value, imgHijau: document.getElementById('imgHijau').value,
+                correctAnswer: document.getElementById('inputJawabanBenar').value,
+                readTime: parseInt(document.getElementById('inputWaktuBaca').value), answerTime: parseInt(document.getElementById('inputWaktuJawab').value)
+            });
+            formSoal.reset(); document.getElementById('inputId').value = "";
+        });
+
+        function renderDaftarSoal() {
+            daftarSoalData.innerHTML = '';
+            dbQuestions.forEach((q, i) => {
+                const li = document.createElement('li'); li.className = 'item_soal';
+                li.innerHTML = `<div><strong>${i + 1}. ${q.text}</strong></div>
+                    <div class="aksi_soal"><button class="tombol tombol_edit" onclick="editSoal('${q.id}')">Edit</button><button class="tombol tombol_hapus" onclick="hapusSoal('${q.id}')">Hapus</button></div>`;
+                daftarSoalData.appendChild(li);
+            });
+        }
+        window.editSoal = (id) => {
+            const q = dbQuestions.find(x => x.id === id);
+            if(q) { 
+                document.getElementById('inputId').value = q.id; document.getElementById('inputTeks').value = q.text; document.getElementById('inputGambar').value = q.image; 
+                document.getElementById('optMerah').value = q.optMerah; document.getElementById('imgMerah').value = q.imgMerah || '';
+                document.getElementById('optBiru').value = q.optBiru; document.getElementById('imgBiru').value = q.imgBiru || '';
+                document.getElementById('optKuning').value = q.optKuning; document.getElementById('imgKuning').value = q.imgKuning || '';
+                document.getElementById('optHijau').value = q.optHijau; document.getElementById('imgHijau').value = q.imgHijau || '';
+                document.getElementById('inputJawabanBenar').value = q.correctAnswer; document.getElementById('inputWaktuBaca').value = q.readTime; document.getElementById('inputWaktuJawab').value = q.answerTime; 
+            }
+        };
+        window.hapusSoal = (id) => { if(confirm('Hapus soal?')) socket.emit('delete-question', id); };
+
+        btnBukaLobby.addEventListener('click', () => {
+            if (dbQuestions.length === 0) return alert("Belum ada soal!");
+            panelAdmin.classList.add('layar_sembunyi'); headerAdmin.classList.add('layar_sembunyi'); panelLobby.classList.remove('layar_sembunyi');
+            socket.emit('request-players-update'); 
+        });
+        btnKembaliAdmin.addEventListener('click', () => { panelLobby.classList.add('layar_sembunyi'); panelAdmin.classList.remove('layar_sembunyi'); headerAdmin.classList.remove('layar_sembunyi'); });
+        btnMulaiGame.addEventListener('click', () => { panelLobby.classList.add('layar_sembunyi'); panelGame.classList.remove('layar_sembunyi'); socket.emit('next-question'); });
+        btnHentiPaksa.addEventListener('click', () => { if(confirm("Hentikan permainan paksa?")) { socket.emit('force-stop'); panelGame.classList.add('layar_sembunyi'); panelLobby.classList.remove('layar_sembunyi'); } });
+        btnLanjutSoal.addEventListener('click', () => { btnLanjutSoal.classList.add('layar_sembunyi'); socket.emit('next-question'); });
+        btnSelesaiGame.addEventListener('click', () => { socket.emit('force-stop'); panelPodium.classList.add('layar_sembunyi'); panelAdmin.classList.remove('layar_sembunyi'); headerAdmin.classList.remove('layar_sembunyi'); });
+
+        socket.on('update-players', (players) => {
+            listNamaPemain.innerHTML = '';
+            const playerArray = Object.values(players);
+            jumlahPemain.innerText = `${playerArray.length} Pemain Bergabung`;
+            playerArray.forEach(p => {
+                const div = document.createElement('div'); div.className = 'nama_pemain'; div.innerText = p.name;
+                listNamaPemain.appendChild(div);
+            });
+            const listPemainLeaderboard = document.getElementById('listPemain'); listPemainLeaderboard.innerHTML = '';
+            const sortedPlayers = playerArray.sort((a, b) => b.score - a.score);
+            sortedPlayers.forEach(p => { 
+                const li = document.createElement('li'); li.className = 'item_soal'; 
+                li.innerHTML = `<b>${p.name}</b> <span>${p.score} Pts</span>`; listPemainLeaderboard.appendChild(li); 
+            });
+        });
+
+        function jalankanTimer(durasi, teks) {
+            clearInterval(visualCountdown); let s = durasi; document.getElementById('statusTimer').innerText = `${teks} ${s}`;
+            visualCountdown = setInterval(() => { 
+                s--; 
+                if(s >= 0) document.getElementById('statusTimer').innerText = `${teks} ${s}`; 
+                else clearInterval(visualCountdown); 
+            }, 1000);
+        }
+
+        socket.on('phase-reading', (d) => {
+            document.getElementById('teksStatusGame').innerText = `Soal ${d.questionNumber} dari ${d.totalQuestions}`;
+            document.getElementById('teksPertanyaanLive').innerText = d.question;
+            const qImg = document.getElementById('gambarSoalLive');
+            if (d.image) { qImg.src = d.image; qImg.classList.remove('layar_sembunyi'); } else qImg.classList.add('layar_sembunyi');
+            
+            document.getElementById('lblMerah').innerText = d.optMerah; 
+            document.getElementById('lblBiru').innerText = d.optBiru;
+            document.getElementById('lblKuning').innerText = d.optKuning; 
+            document.getElementById('lblHijau').innerText = d.optHijau;
+            
+            // Set Option Images
+            const setOpsiGambar = (id, imgUrl) => {
+                const el = document.getElementById(id);
+                if (imgUrl) { el.src = imgUrl; el.classList.remove('layar_sembunyi'); }
+                else { el.classList.add('layar_sembunyi'); }
+            };
+            setOpsiGambar('gmbMerah', d.imgMerah);
+            setOpsiGambar('gmbBiru', d.imgBiru);
+            setOpsiGambar('gmbKuning', d.imgKuning);
+            setOpsiGambar('gmbHijau', d.imgHijau);
+
+            document.getElementById('opsiJawabanLive').classList.replace('layar_sembunyi', 'layar_flex');
+            jalankanTimer(d.time, "MEMBACA:");
+        });
+
+        socket.on('phase-answering', (d) => { jalankanTimer(d.time, "SISA WAKTU:"); });
+        socket.on('time-up', () => { 
+            clearInterval(visualCountdown);
+            document.getElementById('statusTimer').innerText = "WAKTU HABIS / SEMUA MENJAWAB!"; 
+            btnLanjutSoal.classList.remove('layar_sembunyi'); 
+        });
+        
+        socket.on('quiz-finished', (finalLeaderboard) => { 
+            panelGame.classList.add('layar_sembunyi');
+            panelPodium.classList.remove('layar_sembunyi');
+            
+            podiumList.innerHTML = '';
+            finalLeaderboard.forEach(p => {
+                let rankClass = p.rank <= 3 ? `rank-${p.rank}` : '';
+                let medal = p.rank === 1 ? '🥇' : p.rank === 2 ? '🥈' : p.rank === 3 ? '🥉' : `#${p.rank}`;
+                podiumList.innerHTML += `<div class="podium_item ${rankClass}"><span>${medal} ${p.name}</span><span>${p.score} Pts</span></div>`;
+            });
+        });
+    </script>
+</body>
+</html>

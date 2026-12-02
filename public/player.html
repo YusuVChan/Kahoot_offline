@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layar Pemain</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        .tengah_layar {
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .teks_emas { color: #F49F0A; font-weight: 800; font-size: 4rem; margin: 10px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);}
+    </style>
+</head>
+<body>
+    <header><h1 class="judul_game">Kahoot!</h1></header>
+    <main class="layar_tengah">
+        
+        <article id="panelLogin" class="panel_putih_tengah layar_tampil">
+            <h2 style="font-family: 'Montserrat', sans-serif;">PIN Game / Nama</h2>
+            <input type="text" id="inputNamaPemain" class="input_teks" placeholder="Nama Panggilan" style="width: 100%; margin: 15px 0; text-align:center; font-weight:bold; font-size:1.2rem;">
+            <button id="btnGabung" class="tombol tombol_mulai" style="width:100%;">Masuk</button>
+        </article>
+        
+        <article id="panelTunggu" class="panel_putih_tengah layar_sembunyi">
+            <h2 id="teksTunggu" style="color: #333;">Kamu sudah masuk!</h2>
+            <p style="color: #666; margin-top:10px;">Lihat ke layar utama (proyektor).</p>
+        </article>
+
+        <article id="panelGame" class="layar_sembunyi" style="width:100%;">
+            <div style="background-color: white; padding: 10px; border-radius: 8px; max-width: 400px; margin: 0 auto 20px auto; text-align:center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h3 id="statusTindakanPlayer" style="margin:0; font-size:1rem; color:#333;">...</h3>
+            </div>
+            
+            <div class="kontainer_opsi_player">
+                <button class="tombol_opsi_player warna_merah" id="btnMerah" onclick="kirimJawaban('Merah')">M</button>
+                <button class="tombol_opsi_player warna_biru" id="btnBiru" onclick="kirimJawaban('Biru')">B</button>
+                <button class="tombol_opsi_player warna_kuning" id="btnKuning" onclick="kirimJawaban('Kuning')">K</button>
+                <button class="tombol_opsi_player warna_hijau" id="btnHijau" onclick="kirimJawaban('Hijau')">H</button>
+            </div>
+        </article>
+
+        <article id="panelHasil" class="panel_putih_tengah layar_sembunyi">
+            <div id="wadahPesanHasil"></div>
+        </article>
+
+        <!-- PANEL BARU: APRESIASI AKHIR GAME -->
+        <article id="panelApresiasi" class="panel_putih_tengah layar_sembunyi tengah_layar">
+            <h1 style="font-family: 'Montserrat', sans-serif; color: #333;">Kuis Selesai!</h1>
+            <div id="wadahApresiasi" style="margin-top: 20px;">
+                <!-- Diisi via Javascript -->
+            </div>
+        </article>
+    </main>
+
+    <script>
+        const socket = io();
+        let sudahMenjawab = false, jawabanSaya = null;
+        const pLogin = document.getElementById('panelLogin'), pTunggu = document.getElementById('panelTunggu'), pGame = document.getElementById('panelGame'), pHasil = document.getElementById('panelHasil'), pApresiasi = document.getElementById('panelApresiasi');
+        const statusPlayer = document.getElementById('statusTindakanPlayer');
+
+        let myPlayerId = localStorage.getItem('kahoot_playerId');
+        if (!myPlayerId) {
+            myPlayerId = 'player_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('kahoot_playerId', myPlayerId);
+        }
+        const lastNama = localStorage.getItem('kahoot_playerName');
+        if (lastNama) document.getElementById('inputNamaPemain').value = lastNama;
+
+        function setTombolAktif(status) { ['btnMerah','btnBiru','btnKuning','btnHijau'].forEach(id => document.getElementById(id).disabled = !status); }
+
+        document.getElementById('btnGabung').addEventListener('click', () => {
+            const nama = document.getElementById('inputNamaPemain').value;
+            if (nama) {
+                localStorage.setItem('kahoot_playerName', nama);
+                socket.emit('join-game', { name: nama, playerId: myPlayerId });
+            }
+        });
+
+        socket.on('join-success', () => { pLogin.classList.replace('layar_tampil','layar_sembunyi'); pTunggu.classList.replace('layar_sembunyi','layar_tampil'); document.getElementById('teksTunggu').innerText = "Kamu sudah masuk!"; });
+        socket.on('join-rejected', (pesan) => { alert(pesan); });
+
+        // EVENT BARU JIKA RECONNECT NAMUN SUDAH MENJAWAB SOAL INI SEBELUMNYA
+        socket.on('reconnect-locked', () => {
+            document.body.style.backgroundColor = "#2F004F"; 
+            pTunggu.classList.replace('layar_tampil','layar_sembunyi'); 
+            pApresiasi.classList.replace('layar_tampil','layar_sembunyi');
+            pGame.classList.replace('layar_tampil','layar_sembunyi');
+            pHasil.classList.replace('layar_sembunyi','layar_tampil');
+            document.getElementById('wadahPesanHasil').innerHTML = "<h2 style='color:#333;'>Pilihan Terkunci! 🔒</h2><p style='color:#666;'>Kamu sudah menjawab soal ini. Tunggu soal berikutnya...</p>";
+        });
+
+        socket.on('phase-reading', () => {
+            sudahMenjawab = false; jawabanSaya = null;
+            document.body.style.backgroundColor = "#2F004F"; 
+            pTunggu.classList.replace('layar_tampil','layar_sembunyi'); pHasil.classList.replace('layar_tampil','layar_sembunyi'); pApresiasi.classList.replace('layar_tampil','layar_sembunyi');
+            pGame.classList.replace('layar_sembunyi','layar_tampil');
+            setTombolAktif(false);
+            statusPlayer.innerText = "⏳ WAKTU BACA SOAL...";
+        });
+
+        socket.on('phase-answering', () => { setTombolAktif(true); statusPlayer.innerText = "⚡ CEPAT PILIH!"; });
+
+        window.kirimJawaban = (warna) => {
+            if(sudahMenjawab) return;
+            sudahMenjawab = true; jawabanSaya = warna;
+            socket.emit('submit-answer', warna);
+            pGame.classList.replace('layar_tampil','layar_sembunyi'); pHasil.classList.replace('layar_sembunyi','layar_tampil');
+            document.getElementById('wadahPesanHasil').innerHTML = "<h2 style='color:#333;'>Pilihan Terkunci! 🔒</h2><p style='color:#666;'>Menunggu pemain lain...</p>";
+        };
+
+        socket.on('time-up', (data) => {
+            pGame.classList.replace('layar_tampil','layar_sembunyi'); pHasil.classList.replace('layar_sembunyi','layar_tampil');
+            document.body.style.color = "white";
+            
+            const myData = data.leaderboard.find(p => p.id === myPlayerId);
+            const myRank = myData ? myData.rank : '-', myScore = myData ? myData.score : 0;
+            let pesan = "";
+            if (jawabanSaya === data.correctAnswer) { document.body.style.backgroundColor = "#6BD425"; pesan = "<h1 style='color:white;'>BENAR! 🎉</h1>"; } 
+            else if (jawabanSaya === null) { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:white;'>WAKTU HABIS! ⏱️</h1>"; } 
+            else { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:white;'>SALAH! ❌</h1>"; }
+            pesan += `<div style="background:rgba(255,255,255,0.2); padding:15px; border-radius:8px; margin-top:15px; color:white;"><h2>Posisi #${myRank} 🏆</h2><p>Skor: ${myScore}</p></div>`;
+            document.getElementById('wadahPesanHasil').innerHTML = pesan;
+        });
+
+        socket.on('quiz-finished', (finalLeaderboard) => {
+            document.body.style.backgroundColor = "#2F004F";
+            pGame.classList.replace('layar_tampil','layar_sembunyi'); 
+            pHasil.classList.replace('layar_tampil','layar_sembunyi');
+            pTunggu.classList.replace('layar_tampil','layar_sembunyi');
+            pApresiasi.classList.replace('layar_sembunyi','layar_tampil');
+
+            const myData = finalLeaderboard.find(p => p.id === myPlayerId);
+            const wadahApresiasi = document.getElementById('wadahApresiasi');
+            
+            if (myData) {
+                let medali = "👏";
+                if (myData.rank === 1) medali = "🥇"; else if (myData.rank === 2) medali = "🥈"; else if (myData.rank === 3) medali = "🥉";
+
+                wadahApresiasi.innerHTML = `
+                    <p style="color: #666; font-size: 1.2rem;">Selamat! Kamu menduduki peringkat ke-</p>
+                    <div class="teks_emas">#${myData.rank}</div>
+                    <h2 style="color: #333;">${medali} dengan ${myData.score} Poin ${medali}</h2>
+                    <p style="color: #888; margin-top: 15px;">Terima kasih sudah berpartisipasi!</p>
+                `;
+            } else {
+                wadahApresiasi.innerHTML = `<p style="color: #666; font-size: 1.2rem;">Terima kasih sudah bermain!</p>`;
+            }
+        });
+
+        socket.on('game-reset', () => {
+            document.body.style.backgroundColor = "#2F004F"; 
+            if (pLogin.classList.contains('layar_sembunyi')) {
+                pGame.classList.replace('layar_tampil','layar_sembunyi'); pHasil.classList.replace('layar_tampil','layar_sembunyi'); pApresiasi.classList.replace('layar_tampil','layar_sembunyi');
+                pTunggu.classList.replace('layar_sembunyi','layar_tampil');
+                document.getElementById('teksTunggu').innerText = "Admin kembali ke panel awal.";
+            }
+        });
+    </script>
+</body>
+</html>
