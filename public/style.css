@@ -85,3 +85,234 @@ h1, h2, h3 { margin-bottom: 1rem; }
 .tombol_opsi_player:active { transform: translateY(4px); box-shadow: inset 0 -1px 0 rgba(0,0,0,0.15); }
 .tombol_opsi_player:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 .panel_putih_tengah { background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); text-align: center; width: 100%; max-width: 400px; }
+
+/* === PENINGKATAN VISUAL TAMBAHAN (TANPA MENGUBAH STRUKTUR LAMA) === */
+body {
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 55%);
+    background-attachment: fixed;
+}
+header {
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+h1.judul_game {
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+section:not(.podium_container),
+.panel_putih_tengah {
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    animation: fadeSlideUp 0.3s ease-out;
+}
+.tombol {
+    border-radius: 10px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18), 0 6px 14px rgba(0, 0, 0, 0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.2s;
+}
+.tombol:hover {
+    opacity: 0.96;
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+.tombol:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+.input_teks, .input_pilihan {
+    border-radius: 8px;
+    border: 2px solid #dfe3eb;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input_teks:focus, .input_pilihan:focus {
+    outline: none;
+    border-color: #7b2cbf;
+    box-shadow: 0 0 0 3px rgba(123, 44, 191, 0.16);
+}
+.grup_input {
+    border-radius: 10px;
+    background: #f8f9fc;
+    border-color: #e5e9f2;
+}
+.item_soal {
+    border-radius: 10px;
+    background-color: #ffffff;
+    border-color: #ebedf5;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.item_soal:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.kotak_opsi {
+    border-radius: 12px;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2), 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+.gambar_soal {
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+.teks_timer {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+}
+.tombol_opsi_player {
+    border-radius: 12px;
+    box-shadow: inset 0 -7px 0 rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.22);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+.tombol_opsi_player:hover:not(:disabled) {
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+}
+.tombol_opsi_player:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+.podium_item {
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === PENINGKATAN LANJUTAN: KOMPONEN & RESPONSIVITAS === */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.tombol:focus-visible,
+.input_teks:focus-visible,
+.input_pilihan:focus-visible,
+.tombol_opsi_player:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.75);
+    outline-offset: 2px;
+}
+
+.badge_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.badge_merah { background: rgba(255, 58, 32, 0.14); color: #c82333; }
+.badge_biru { background: rgba(6, 190, 225, 0.16); color: #057a93; }
+.badge_kuning { background: rgba(244, 159, 10, 0.16); color: #a66900; }
+.badge_hijau { background: rgba(107, 212, 37, 0.18); color: #2b7a0b; }
+
+.timer_progress_wrap {
+    width: 100%;
+    max-width: 520px;
+    height: 10px;
+    background: rgba(47, 0, 79, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 6px auto 12px auto;
+}
+
+.timer_progress_bar {
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6BD425 0%, #F49F0A 60%, #FF3A20 100%);
+    transition: width 0.25s linear;
+}
+
+.toast_notif {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(22, 10, 36, 0.92);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 9999;
+}
+
+.toast_notif.tampil {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.header_bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header_actions {
+    position: absolute;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tombol_mini {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.tombol_mini:hover {
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.86); opacity: 0; }
+    70% { transform: scale(1.03); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shakeWrong {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+.anim_pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim_shake { animation: shakeWrong 0.4s ease-in-out; }
+
+@media (max-width: 720px) {
+    header { padding: 1rem; }
+    h1.judul_game { font-size: 1.85rem; }
+    .header_actions { position: static; }
+    main { padding: 1rem; }
+    .form_admin { grid-template-columns: 1fr; }
+    .grup_input.penuh { grid-column: span 1; }
+    .kontainer_opsi { grid-template-columns: 1fr; }
+    .podium_title { font-size: 2.2rem; }
+    .podium_item { font-size: 1.25rem; padding: 12px 16px; }
+}

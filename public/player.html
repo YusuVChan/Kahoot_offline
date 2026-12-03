@@ -11,27 +11,168 @@
             display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
         }
         .teks_emas { color: #F49F0A; font-weight: 800; font-size: 4rem; margin: 10px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);}
+
+        /* Peningkatan visual tambahan untuk player */
+        #timerJawabPlayer {
+            font-variant-numeric: tabular-nums;
+            border: 2px solid rgba(255, 58, 32, 0.22);
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+        }
+        #panelGame > div:first-child {
+            border-radius: 12px;
+        }
+        #panelLogin h2, #panelTunggu h2 {
+            letter-spacing: -0.3px;
+        }
+
+        /* === PENINGKATAN LANJUTAN PLAYER === */
+        .player_error_msg {
+            color: #dc3545;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        .player_hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 0 auto 12px auto;
+        }
+        .hud_pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            backdrop-filter: blur(6px);
+        }
+        .tunggu_meta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .tunggu_pulse {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f3ecfa;
+            color: #2F004F;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+        .dot_pulse {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #28a745;
+            animation: pulseDot 1.4s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.45; }
+        }
+        .btn_ganti_nama {
+            background: transparent;
+            border: none;
+            color: #6c4ab6;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 4px;
+        }
+        .hasil_poin_plus {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+        .hasil_streak {
+            display: inline-block;
+            background: #fff3cd;
+            color: #9a6700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            margin-top: 8px;
+            margin-left: 6px;
+        }
+        .pilihan_terkunci_badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            color: white;
+            font-weight: 800;
+            margin-top: 12px;
+        }
+        .kontainer_opsi_player {
+            min-height: 270px;
+            height: 40vh;
+            gap: 12px;
+        }
+        @media (max-width: 480px) {
+            .kontainer_opsi_player { height: 44vh; min-height: 240px; }
+        }
     </style>
 </head>
 <body>
-    <header><h1 class="judul_game">Kahoot!</h1></header>
+    <header class="header_bar">
+        <h1 class="judul_game">Kahoot!</h1>
+        <div class="header_actions">
+            <span id="statusKoneksiPlayer" class="tombol_mini" style="cursor: default;">🟢 Terhubung</span>
+            <button type="button" id="btnToggleSoundPlayer" class="tombol_mini">🔊</button>
+        </div>
+    </header>
     <main class="layar_tengah">
         
         <article id="panelLogin" class="panel_putih_tengah layar_tampil">
             <h2 style="font-family: 'Montserrat', sans-serif;">PIN Game / Nama</h2>
-            <input type="text" id="inputNamaPemain" class="input_teks" placeholder="Nama Panggilan" style="width: 100%; margin: 15px 0; text-align:center; font-weight:bold; font-size:1.2rem;">
+            <input type="text" id="inputNamaPemain" class="input_teks" placeholder="Nama Panggilan" maxlength="24" autocomplete="off" style="width: 100%; margin: 15px 0; text-align:center; font-weight:bold; font-size:1.2rem;">
             <button id="btnGabung" class="tombol tombol_mulai" style="width:100%;">Masuk</button>
+            <div id="pesanErrorLogin" class="player_error_msg layar_sembunyi"></div>
         </article>
         
         <article id="panelTunggu" class="panel_putih_tengah layar_sembunyi">
             <h2 id="teksTunggu" style="color: #333;">Kamu sudah masuk!</h2>
             <p style="color: #666; margin-top:10px;">Lihat ke layar utama (proyektor).</p>
+            <div class="tunggu_meta">
+                <div class="tunggu_pulse"><span class="dot_pulse"></span><span id="infoNamaTunggu">Siap bermain</span></div>
+                <div id="infoMatakuliahTunggu" style="color: #2F004F; background: #ede7f6; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;">📚 Semua Matakuliah</div>
+                <div id="infoLobbyCount" style="color: #666; font-size: 0.9rem; font-weight: 600;">Menunggu Host memulai...</div>
+                <div style="display: flex; gap: 14px; align-items: center; justify-content: center;">
+                    <button type="button" id="btnUbahNama" class="btn_ganti_nama">Ubah Nama</button>
+                    <button type="button" id="btnKeluarRoom" class="btn_ganti_nama" style="color: #dc3545;">Keluar Room</button>
+                </div>
+            </div>
         </article>
 
         <article id="panelGame" class="layar_sembunyi" style="width:100%;">
+            <div class="player_hud">
+                <span id="hudSoalPlayer" class="hud_pill">Soal -</span>
+                <span id="hudSkorPlayer" class="hud_pill">👤 Pemain • 🏆 0 Pts</span>
+            </div>
             <div style="background-color: white; padding: 10px; border-radius: 8px; max-width: 400px; margin: 0 auto 20px auto; text-align:center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                 <h3 id="statusTindakanPlayer" style="margin:0; font-size:1rem; color:#333;">...</h3>
             </div>
+            <div id="timerJawabPlayer" class="layar_sembunyi" style="background-color: white; padding: 8px 16px; border-radius: 8px; max-width: 220px; margin: -10px auto 10px auto; text-align: center; font-size: 1.4rem; font-weight: 800; color: #FF3A20; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"></div>
+            <div class="timer_progress_wrap" style="max-width: 400px; margin-bottom: 14px; background: rgba(255,255,255,0.2);"><div id="playerTimerBar" class="timer_progress_bar"></div></div>
             
             <div class="kontainer_opsi_player">
                 <button class="tombol_opsi_player warna_merah" id="btnMerah" onclick="kirimJawaban('Merah')">M</button>
@@ -71,7 +212,7 @@
         function setTombolAktif(status) { ['btnMerah','btnBiru','btnKuning','btnHijau'].forEach(id => document.getElementById(id).disabled = !status); }
 
         document.getElementById('btnGabung').addEventListener('click', () => {
-            const nama = document.getElementById('inputNamaPemain').value;
+            const nama = document.getElementById('inputNamaPemain').value.trim();
             if (nama) {
                 localStorage.setItem('kahoot_playerName', nama);
                 socket.emit('join-game', { name: nama, playerId: myPlayerId });
@@ -117,10 +258,10 @@
             const myData = data.leaderboard.find(p => p.id === myPlayerId);
             const myRank = myData ? myData.rank : '-', myScore = myData ? myData.score : 0;
             let pesan = "";
-            if (jawabanSaya === data.correctAnswer) { document.body.style.backgroundColor = "#6BD425"; pesan = "<h1 style='color:white;'>BENAR! 🎉</h1>"; } 
-            else if (jawabanSaya === null) { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:white;'>WAKTU HABIS! ⏱️</h1>"; } 
-            else { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:white;'>SALAH! ❌</h1>"; }
-            pesan += `<div style="background:rgba(255,255,255,0.2); padding:15px; border-radius:8px; margin-top:15px; color:white;"><h2>Posisi #${myRank} 🏆</h2><p>Skor: ${myScore}</p></div>`;
+            if (jawabanSaya === data.correctAnswer) { document.body.style.backgroundColor = "#6BD425"; pesan = "<h1 style='color:#1e7e34;'>BENAR! 🎉</h1>"; } 
+            else if (jawabanSaya === null) { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:#c82333;'>WAKTU HABIS! ⏱️</h1>"; } 
+            else { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:#c82333;'>SALAH! ❌</h1>"; }
+            pesan += `<div style="background:#f4f4f4; padding:15px; border-radius:8px; margin-top:15px; color:#222;"><h2>Posisi #${myRank} 🏆</h2><p>Skor: ${myScore}</p></div>`;
             document.getElementById('wadahPesanHasil').innerHTML = pesan;
         });
 
@@ -156,6 +297,505 @@
                 pTunggu.classList.replace('layar_sembunyi','layar_tampil');
                 document.getElementById('teksTunggu').innerText = "Admin kembali ke panel awal.";
             }
+        });
+
+        let countdownJawabPlayer = null;
+        const elTimerJawabPlayer = document.getElementById('timerJawabPlayer');
+
+        function hentikanTimerJawabPlayer() {
+            if (countdownJawabPlayer) {
+                clearInterval(countdownJawabPlayer);
+                countdownJawabPlayer = null;
+            }
+            if (elTimerJawabPlayer) {
+                elTimerJawabPlayer.classList.add('layar_sembunyi');
+                elTimerJawabPlayer.innerText = '';
+            }
+        }
+
+        function mulaiTimerJawabPlayer(durasi) {
+            hentikanTimerJawabPlayer();
+            if (!elTimerJawabPlayer) return;
+            let sisa = Math.max(0, parseInt(durasi, 10) || 0);
+            elTimerJawabPlayer.innerText = `⏱️ ${sisa} detik`;
+            elTimerJawabPlayer.classList.remove('layar_sembunyi');
+            countdownJawabPlayer = setInterval(() => {
+                sisa--;
+                if (sisa >= 0) {
+                    elTimerJawabPlayer.innerText = `⏱️ ${sisa} detik`;
+                } else {
+                    clearInterval(countdownJawabPlayer);
+                    countdownJawabPlayer = null;
+                }
+            }, 1000);
+        }
+
+        socket.on('phase-reading', () => { hentikanTimerJawabPlayer(); });
+        socket.on('phase-answering', (d) => { mulaiTimerJawabPlayer(d && d.time); });
+        socket.on('time-up', () => { hentikanTimerJawabPlayer(); });
+        socket.on('quiz-finished', () => { hentikanTimerJawabPlayer(); });
+        socket.on('game-reset', () => { hentikanTimerJawabPlayer(); });
+        socket.on('reconnect-locked', () => { hentikanTimerJawabPlayer(); });
+        ['btnMerah', 'btnBiru', 'btnKuning', 'btnHijau'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.addEventListener('click', hentikanTimerJawabPlayer);
+        });
+
+        // === PERTAHANKAN HALAMAN SAAT REFRESH ===
+        function setPanelPlayer(panel, tampil) {
+            if (!panel) return;
+            panel.classList.remove('layar_tampil', 'layar_sembunyi');
+            panel.classList.add(tampil ? 'layar_tampil' : 'layar_sembunyi');
+        }
+
+        socket.on('join-success', () => {
+            localStorage.setItem('kahoot_playerJoined', '1');
+            setPanelPlayer(pLogin, false);
+            setPanelPlayer(pGame, false);
+            setPanelPlayer(pHasil, false);
+            setPanelPlayer(pApresiasi, false);
+            setPanelPlayer(pTunggu, true);
+        });
+
+        socket.on('join-rejected', () => {
+            localStorage.removeItem('kahoot_playerJoined');
+            sessionStorage.removeItem('kahoot_lastAnswer');
+            sessionStorage.removeItem('kahoot_streak');
+            sessionStorage.removeItem('kahoot_score');
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pGame, false);
+            setPanelPlayer(pHasil, false);
+            setPanelPlayer(pApresiasi, false);
+            setPanelPlayer(pLogin, true);
+        });
+
+        socket.on('player-restore-result', (data) => {
+            jawabanSaya = data.myAnswer;
+            setPanelPlayer(pLogin, false);
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pGame, false);
+            setPanelPlayer(pApresiasi, false);
+            setPanelPlayer(pHasil, true);
+            document.body.style.color = "white";
+
+            const myData = (data.leaderboard || []).find(p => p.id === myPlayerId);
+            const myRank = myData ? myData.rank : '-', myScore = myData ? myData.score : 0;
+            let pesan = "";
+            if (jawabanSaya === data.correctAnswer) { document.body.style.backgroundColor = "#6BD425"; pesan = "<h1 style='color:#1e7e34;'>BENAR! 🎉</h1>"; }
+            else if (jawabanSaya === null) { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:#c82333;'>WAKTU HABIS! ⏱️</h1>"; }
+            else { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:#c82333;'>SALAH! ❌</h1>"; }
+            pesan += `<div style="background:#f4f4f4; padding:15px; border-radius:8px; margin-top:15px; color:#222;"><h2>Posisi #${myRank} 🏆</h2><p>Skor: ${myScore}</p></div>`;
+            document.getElementById('wadahPesanHasil').innerHTML = pesan;
+        });
+
+        // === PERTAHANKAN SESI OTOMATIS SAAT REFRESH & RECONNECT ===
+        function restoreActiveSessionView() {
+            if (localStorage.getItem('kahoot_playerJoined') === '1') {
+                const savedNama = (localStorage.getItem('kahoot_playerName') || '').trim();
+                if (savedNama) {
+                    setPanelPlayer(pLogin, false);
+                    setPanelPlayer(pTunggu, true);
+                    document.getElementById('teksTunggu').innerText = 'Menyambungkan kembali...';
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function emitAutoRejoin() {
+            if (localStorage.getItem('kahoot_playerJoined') === '1') {
+                const savedNama = (localStorage.getItem('kahoot_playerName') || '').trim();
+                if (savedNama) {
+                    socket.emit('join-game', { name: savedNama, playerId: myPlayerId });
+                }
+            }
+        }
+
+        restoreActiveSessionView();
+        if (socket.connected) emitAutoRejoin();
+
+        // === PENINGKATAN INTERAKSI, FEEDBACK & SUARA PLAYER ===
+        let playerSoundOn = localStorage.getItem('kahoot_player_sound') !== 'off';
+        let playerAudioCtx = null;
+        let currentStreak = parseInt(sessionStorage.getItem('kahoot_streak') || '0', 10) || 0;
+        let lastKnownScore = parseInt(sessionStorage.getItem('kahoot_score') || '0', 10) || 0;
+        let myCurrentName = localStorage.getItem('kahoot_playerName') || 'Pemain';
+
+        function ensurePlayerAudio() {
+            if (!playerSoundOn) return null;
+            if (!playerAudioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) playerAudioCtx = new Ctx();
+            }
+            if (playerAudioCtx && playerAudioCtx.state === 'suspended') playerAudioCtx.resume().catch(() => {});
+            return playerAudioCtx;
+        }
+
+        function playPlayerSfx(kind) {
+            const ctx = ensurePlayerAudio();
+            if (!ctx) return;
+            const tone = (freq, dur, type = 'sine', delay = 0, vol = 0.12) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+                g.gain.setValueAtTime(vol, ctx.currentTime + delay);
+                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+                osc.connect(g); g.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + dur);
+            };
+            if (kind === 'lock') tone(580, 0.08, 'triangle', 0, 0.1);
+            else if (kind === 'correct') { tone(523, 0.1, 'sine', 0, 0.13); tone(659, 0.12, 'sine', 0.09, 0.14); tone(784, 0.22, 'sine', 0.18, 0.15); }
+            else if (kind === 'wrong') { tone(280, 0.16, 'sawtooth', 0, 0.09); tone(210, 0.25, 'sawtooth', 0.14, 0.09); }
+        }
+
+        const btnSoundPlayer = document.getElementById('btnToggleSoundPlayer');
+        function refreshSoundPlayerBtn() {
+            if (btnSoundPlayer) btnSoundPlayer.textContent = playerSoundOn ? '🔊' : '🔇';
+        }
+        refreshSoundPlayerBtn();
+        if (btnSoundPlayer) {
+            btnSoundPlayer.addEventListener('click', () => {
+                playerSoundOn = !playerSoundOn;
+                localStorage.setItem('kahoot_player_sound', playerSoundOn ? 'on' : 'off');
+                refreshSoundPlayerBtn();
+                if (playerSoundOn) playPlayerSfx('lock');
+            });
+        }
+
+        const statusKoneksiEl = document.getElementById('statusKoneksiPlayer');
+        socket.on('connect', () => {
+            if (statusKoneksiEl) statusKoneksiEl.textContent = '🟢 Terhubung';
+            emitAutoRejoin();
+        });
+        socket.on('disconnect', () => { if (statusKoneksiEl) statusKoneksiEl.textContent = '🔴 Terputus'; });
+
+        const inputNamaEl = document.getElementById('inputNamaPemain');
+        const pesanErrorLogin = document.getElementById('pesanErrorLogin');
+        inputNamaEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('btnGabung').click();
+            }
+        });
+        document.getElementById('btnGabung').addEventListener('click', () => {
+            ensurePlayerAudio();
+            const trimmed = (inputNamaEl.value || '').trim();
+            if (!trimmed) {
+                pesanErrorLogin.textContent = 'Masukkan nama panggilan terlebih dahulu!';
+                pesanErrorLogin.classList.remove('layar_sembunyi');
+                inputNamaEl.focus();
+                return;
+            }
+            pesanErrorLogin.classList.add('layar_sembunyi');
+            myCurrentName = trimmed;
+        });
+
+        document.getElementById('btnUbahNama').addEventListener('click', () => {
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pLogin, true);
+            inputNamaEl.focus();
+        });
+
+        function keluarRoomPlayer() {
+            localStorage.removeItem('kahoot_playerJoined');
+            sessionStorage.removeItem('kahoot_lastAnswer');
+            sessionStorage.removeItem('kahoot_streak');
+            sessionStorage.removeItem('kahoot_score');
+            currentStreak = 0;
+            lastKnownScore = 0;
+            sudahMenjawab = false;
+            jawabanSaya = null;
+            hentikanTimerJawabPlayer();
+            clearInterval(readingBarTimer);
+            document.body.style.backgroundColor = '#2F004F';
+            document.body.style.color = '';
+            socket.emit('leave-game', myPlayerId);
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pGame, false);
+            setPanelPlayer(pHasil, false);
+            setPanelPlayer(pApresiasi, false);
+            setPanelPlayer(pLogin, true);
+        }
+
+        document.getElementById('btnKeluarRoom').addEventListener('click', () => {
+            if (confirm('Keluar dari sesi game saat ini?')) keluarRoomPlayer();
+        });
+
+        socket.on('join-success', () => {
+            myCurrentName = (localStorage.getItem('kahoot_playerName') || inputNamaEl.value || 'Pemain').trim();
+            document.getElementById('infoNamaTunggu').textContent = `Bermain sebagai: ${myCurrentName}`;
+            document.getElementById('hudSkorPlayer').textContent = `👤 ${myCurrentName} • 🏆 ${lastKnownScore} Pts`;
+        });
+
+        socket.on('join-rejected', (pesan) => {
+            pesanErrorLogin.textContent = pesan || 'Gagal bergabung ke room.';
+            pesanErrorLogin.classList.remove('layar_sembunyi');
+        });
+
+        socket.on('kicked', (pesan) => {
+            localStorage.removeItem('kahoot_playerJoined');
+            hentikanTimerJawabPlayer();
+            document.body.style.backgroundColor = '#2F004F';
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pGame, false);
+            setPanelPlayer(pHasil, false);
+            setPanelPlayer(pApresiasi, false);
+            setPanelPlayer(pLogin, true);
+            pesanErrorLogin.textContent = pesan || 'Kamu dikeluarkan oleh Host.';
+            pesanErrorLogin.classList.remove('layar_sembunyi');
+        });
+
+        socket.on('update-players', (playersObj) => {
+            const entries = Object.entries(playersObj || {});
+            const countEl = document.getElementById('infoLobbyCount');
+            if (countEl) countEl.textContent = `👥 ${entries.length} Pemain di Lobby`;
+            const me = playersObj && playersObj[myPlayerId];
+            if (me) {
+                lastKnownScore = me.score || 0;
+                myCurrentName = me.name || myCurrentName;
+                const hudSkor = document.getElementById('hudSkorPlayer');
+                if (hudSkor) hudSkor.textContent = `👤 ${myCurrentName} • 🏆 ${lastKnownScore} Pts`;
+            }
+        });
+
+        let readingBarTimer = null;
+        const playerTimerBar = document.getElementById('playerTimerBar');
+
+        function startProgressBar(durasiSec, isReading) {
+            clearInterval(readingBarTimer);
+            const total = Math.max(1, parseInt(durasiSec, 10) || 1);
+            let sisa = Math.max(0, parseInt(durasiSec, 10) || 0);
+            if (playerTimerBar) {
+                playerTimerBar.style.width = `${(sisa / total) * 100}%`;
+                playerTimerBar.style.background = isReading
+                    ? 'linear-gradient(90deg, #06BEE1 0%, #7b2cbf 100%)'
+                    : 'linear-gradient(90deg, #6BD425 0%, #F49F0A 60%, #FF3A20 100%)';
+            }
+            readingBarTimer = setInterval(() => {
+                sisa--;
+                if (sisa >= 0 && playerTimerBar) {
+                    playerTimerBar.style.width = `${Math.max(0, (sisa / total) * 100)}%`;
+                } else {
+                    clearInterval(readingBarTimer);
+                }
+            }, 1000);
+        }
+
+        socket.on('matakuliah-changed', (payload) => {
+            if (!payload) return;
+            const mkEl = document.getElementById('infoMatakuliahTunggu');
+            if (mkEl) {
+                const label = payload.activeMatakuliah === 'ALL' ? 'Semua Matakuliah' : payload.activeMatakuliah;
+                mkEl.textContent = `📚 ${label} (${payload.totalForActive || 0} Soal)`;
+            }
+        });
+
+        socket.on('phase-reading', (d) => {
+            sessionStorage.removeItem('kahoot_lastAnswer');
+            setPanelPlayer(pLogin, false);
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pHasil, false);
+            setPanelPlayer(pApresiasi, false);
+            setPanelPlayer(pGame, true);
+            document.body.style.color = '';
+            if (d && d.questionNumber) {
+                const mkTag = d.matakuliah ? `${d.matakuliah} • ` : '';
+                document.getElementById('hudSoalPlayer').textContent = `📚 ${mkTag}Soal ${d.questionNumber} / ${d.totalQuestions}`;
+            }
+            if (d && typeof d.time === 'number') {
+                startProgressBar(d.time, true);
+            }
+        });
+
+        socket.on('reconnect-locked', (data) => {
+            const restoredAns = (data && data.myAnswer) || sessionStorage.getItem('kahoot_lastAnswer') || null;
+            if (restoredAns) {
+                sudahMenjawab = true;
+                jawabanSaya = restoredAns;
+                sessionStorage.setItem('kahoot_lastAnswer', restoredAns);
+            }
+            if (data && data.questionNumber) {
+                document.getElementById('hudSoalPlayer').textContent = `Soal ${data.questionNumber} / ${data.totalQuestions}`;
+            }
+            setPanelPlayer(pLogin, false);
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pGame, false);
+            setPanelPlayer(pApresiasi, false);
+            setPanelPlayer(pHasil, true);
+            const info = warnaBadgeMap[jawabanSaya];
+            if (info) {
+                const wadah = document.getElementById('wadahPesanHasil');
+                const badge = document.createElement('div');
+                badge.className = 'pilihan_terkunci_badge anim_pop';
+                badge.style.backgroundColor = info.bg;
+                badge.textContent = `Pilihanmu: ${info.label}`;
+                wadah.appendChild(badge);
+            }
+        });
+
+        socket.on('phase-answering', (d) => {
+            if (d && typeof d.time === 'number') {
+                startProgressBar(d.time, false);
+            }
+        });
+
+        // Pintasan keyboard 1-4 untuk memilih jawaban di laptop
+        document.addEventListener('keydown', (e) => {
+            if (pGame.classList.contains('layar_sembunyi')) return;
+            const keyMap = { '1': 'Merah', '2': 'Biru', '3': 'Kuning', '4': 'Hijau' };
+            const warna = keyMap[e.key];
+            if (warna) {
+                const btn = document.getElementById('btn' + warna);
+                if (btn && !btn.disabled) btn.click();
+            }
+        });
+
+        const warnaBadgeMap = {
+            Merah: { label: '▲ Merah', bg: '#FF3A20' },
+            Biru: { label: '◆ Biru', bg: '#06BEE1' },
+            Kuning: { label: '● Kuning', bg: '#F49F0A' },
+            Hijau: { label: '■ Hijau', bg: '#6BD425' }
+        };
+
+        ['btnMerah', 'btnBiru', 'btnKuning', 'btnHijau'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    if (jawabanSaya) sessionStorage.setItem('kahoot_lastAnswer', jawabanSaya);
+                    playPlayerSfx('lock');
+                    clearInterval(readingBarTimer);
+                    const info = warnaBadgeMap[jawabanSaya];
+                    if (info) {
+                        const wadah = document.getElementById('wadahPesanHasil');
+                        const badge = document.createElement('div');
+                        badge.className = 'pilihan_terkunci_badge anim_pop';
+                        badge.style.backgroundColor = info.bg;
+                        badge.textContent = `Pilihanmu: ${info.label}`;
+                        wadah.appendChild(badge);
+                    }
+                });
+            }
+        });
+
+        function renderEnhancedRoundResult(data) {
+            clearInterval(readingBarTimer);
+            setPanelPlayer(pLogin, false);
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pGame, false);
+            setPanelPlayer(pApresiasi, false);
+            setPanelPlayer(pHasil, true);
+
+            const myData = (data.leaderboard || []).find(p => p.id === myPlayerId);
+            const myRank = myData ? myData.rank : '-', myScore = myData ? myData.score : 0;
+            const gained = (data.roundPoints && typeof data.roundPoints[myPlayerId] === 'number')
+                ? data.roundPoints[myPlayerId]
+                : Math.max(0, myScore - lastKnownScore);
+            lastKnownScore = myScore;
+            sessionStorage.setItem('kahoot_score', String(lastKnownScore));
+
+            const isCorrect = jawabanSaya === data.correctAnswer;
+            if (isCorrect) {
+                currentStreak++;
+                playPlayerSfx('correct');
+            } else {
+                currentStreak = 0;
+                playPlayerSfx('wrong');
+            }
+            sessionStorage.setItem('kahoot_streak', String(currentStreak));
+
+            const wadah = document.getElementById('wadahPesanHasil');
+            wadah.innerHTML = '';
+
+            const title = document.createElement('h1');
+            if (isCorrect) {
+                title.style.color = '#1e7e34';
+                title.className = 'anim_pop';
+                title.textContent = 'BENAR! 🎉';
+            } else if (jawabanSaya === null) {
+                title.style.color = '#c82333';
+                title.className = 'anim_shake';
+                title.textContent = 'WAKTU HABIS! ⏱️';
+            } else {
+                title.style.color = '#c82333';
+                title.className = 'anim_shake';
+                title.textContent = 'SALAH! ❌';
+            }
+            wadah.appendChild(title);
+
+            if (isCorrect) {
+                const plus = document.createElement('span');
+                plus.className = 'hasil_poin_plus anim_pop';
+                plus.textContent = `+${gained} Poin`;
+                wadah.appendChild(plus);
+                if (currentStreak >= 2) {
+                    const streakEl = document.createElement('span');
+                    streakEl.className = 'hasil_streak';
+                    streakEl.textContent = `🔥 Streak ${currentStreak}x!`;
+                    wadah.appendChild(streakEl);
+                }
+            } else if (data.correctAnswer && warnaBadgeMap[data.correctAnswer]) {
+                const ansInfo = document.createElement('p');
+                ansInfo.style.color = '#555';
+                ansInfo.style.marginTop = '8px';
+                ansInfo.style.fontWeight = '700';
+                ansInfo.textContent = `Jawaban benar: ${warnaBadgeMap[data.correctAnswer].label}`;
+                wadah.appendChild(ansInfo);
+            }
+
+            const box = document.createElement('div');
+            box.style.cssText = 'background:#f4f4f4; padding:15px; border-radius:10px; margin-top:15px; color:#222;';
+            const rankH2 = document.createElement('h2');
+            rankH2.textContent = `Posisi #${myRank} 🏆`;
+            const scoreP = document.createElement('p');
+            scoreP.style.fontWeight = '700';
+            scoreP.textContent = `Total Skor: ${myScore} Pts`;
+            box.appendChild(rankH2);
+            box.appendChild(scoreP);
+            wadah.appendChild(box);
+        }
+
+        socket.on('time-up', renderEnhancedRoundResult);
+        socket.on('player-restore-result', renderEnhancedRoundResult);
+
+        socket.on('quiz-finished', () => {
+            clearInterval(readingBarTimer);
+            setPanelPlayer(pLogin, false);
+            setPanelPlayer(pTunggu, false);
+            setPanelPlayer(pGame, false);
+            setPanelPlayer(pHasil, false);
+            setPanelPlayer(pApresiasi, true);
+            const wadahApresiasi = document.getElementById('wadahApresiasi');
+            if (wadahApresiasi && !document.getElementById('btnLihatPodiumPlayer')) {
+                const link = document.createElement('a');
+                link.id = 'btnLihatPodiumPlayer';
+                link.href = '/podium.html';
+                link.className = 'tombol tombol_mulai';
+                link.style.cssText = 'display:inline-block; margin-top:18px; text-decoration:none;';
+                link.textContent = '🏆 Lihat Podium Juara';
+                wadahApresiasi.appendChild(link);
+            }
+            if (wadahApresiasi && !document.getElementById('btnKeluarApresiasi')) {
+                const btnOut = document.createElement('button');
+                btnOut.id = 'btnKeluarApresiasi';
+                btnOut.type = 'button';
+                btnOut.className = 'btn_ganti_nama';
+                btnOut.style.cssText = 'display:block; margin:12px auto 0 auto; color:#dc3545;';
+                btnOut.textContent = 'Keluar dari Room';
+                btnOut.onclick = () => { if (confirm('Keluar dari sesi game saat ini?')) keluarRoomPlayer(); };
+                wadahApresiasi.appendChild(btnOut);
+            }
+        });
+
+        socket.on('game-reset', () => {
+            clearInterval(readingBarTimer);
+            currentStreak = 0;
+            lastKnownScore = 0;
+            sessionStorage.removeItem('kahoot_lastAnswer');
+            sessionStorage.removeItem('kahoot_streak');
+            sessionStorage.removeItem('kahoot_score');
+            document.body.style.color = '';
         });
     </script>
 </body>

@@ -13,100 +13,964 @@
         .daftar_pemain_lobby { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; width: 100%; max-width: 800px; }
         .nama_pemain { background-color: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 5px; font-weight: bold; font-size: 1.2rem; animation: muncul 0.3s ease-out; color: white;}
         @keyframes muncul { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* Tata letak 1 layar laptop untuk panel game & live skor host */
+        #headerAdmin.layar_sembunyi + main {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        #headerAdmin.layar_sembunyi + main > section {
+            width: 100%;
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+        #panelGame {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 20px;
+            align-items: center;
+            padding: 1rem 1.25rem;
+        }
+        #panelGame .panel_soal_host { min-width: 0; }
+        #panelGame #teksStatusGame { font-size: 1rem; margin-bottom: 4px; }
+        #panelGame .judul_pertanyaan { font-size: clamp(1.1rem, 1.7vw, 1.5rem); margin-bottom: 8px; }
+        #panelGame .gambar_soal { max-height: clamp(110px, 26vh, 210px); max-width: 100%; object-fit: contain; margin: 6px auto; }
+        #panelGame .teks_timer { font-size: 1.4rem; margin: 6px 0; }
+        #panelGame .kontainer_opsi.layar_flex { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px auto 0 auto; }
+        #panelGame .kotak_opsi { min-height: 68px; padding: 10px 12px; font-size: 1.1rem; }
+        #panelGame .gambar_opsi { max-height: 75px; margin-top: 6px; }
+        #panelGame .aksi_game_host { margin-top: 12px; text-align: center; }
+        #panelGame .aksi_game_host .tombol { padding: 8px 18px; font-size: 1rem; }
+        #panelGame .panel_skor_host {
+            background: #f8f9fa;
+            border: 1px solid #e2e6ea;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 64px);
+        }
+        #panelGame .panel_skor_host h3 { font-size: 1.05rem; margin-bottom: 8px; text-align: center; color: #2F004F; }
+        #panelGame #listPemain { margin-top: 0; overflow-y: auto; flex: 1; }
+        #panelGame #listPemain .item_soal { padding: 7px 10px; margin-bottom: 6px; font-size: 0.95rem; background-color: white; border: 1px solid #e9ecef; }
+        @media (max-width: 900px) {
+            #panelGame { grid-template-columns: 1fr; }
+            #panelGame .panel_skor_host { max-height: 300px; }
+        }
+
+        /* Peningkatan visual tambahan untuk host */
+        #panelLobby {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+        }
+        .nama_pemain {
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+        #panelGame .panel_skor_host {
+            border-radius: 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        #panelGame #listPemain .item_soal:nth-child(1) { border-left: 5px solid #FFD700; background-color: #fffdf2; }
+        #panelGame #listPemain .item_soal:nth-child(2) { border-left: 5px solid #C0C0C0; }
+        #panelGame #listPemain .item_soal:nth-child(3) { border-left: 5px solid #CD7F32; }
+        #panelGame #listPemain .item_soal > span:last-child { font-weight: 700; }
+
+        /* === PENINGKATAN LANJUTAN HOST === */
+        .admin_topbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f6f3fb 0%, #eef4ff 100%);
+            border: 1px solid #e2dcf0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+        }
+        .admin_stats_group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .stat_chip {
+            background: white;
+            border: 1px solid #e4e7f0;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #2F004F;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .url_chip {
+            background: #2F004F;
+            color: white;
+            border-radius: 10px;
+            padding: 6px 10px 6px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        .btn_salin {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn_salin:hover { background: rgba(255, 255, 255, 0.34); }
+        .edit_banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            color: #7c5800;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+        .grup_opsi_merah { border-left: 5px solid #FF3A20 !important; }
+        .grup_opsi_biru { border-left: 5px solid #06BEE1 !important; }
+        .grup_opsi_kuning { border-left: 5px solid #F49F0A !important; }
+        .grup_opsi_hijau { border-left: 5px solid #6BD425 !important; }
+        .preview_img_form {
+            margin-top: 8px;
+            max-height: 110px;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #dfe3eb;
+            background: white;
+            padding: 4px;
+        }
+        .daftar_header_bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .daftar_header_bar h3 { margin-bottom: 0; }
+        .input_cari_soal {
+            max-width: 300px;
+            margin-top: 0 !important;
+            padding: 8px 12px !important;
+            font-size: 0.92rem !important;
+        }
+        .soal_info_wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+        .soal_thumb_mini {
+            width: 54px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e2e6ea;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .soal_meta_badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .lobby_join_box {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .lobby_join_url {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #FFD700;
+            letter-spacing: 0.3px;
+        }
+        .nama_pemain {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn_kick_pemain {
+            background: rgba(0, 0, 0, 0.25);
+            color: white;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 800;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+        .btn_kick_pemain:hover { background: #dc3545; }
+        .host_game_topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .phase_pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            background: #f0e6fa;
+            color: #2F004F;
+        }
+        .phase_pill.answering { background: #fff3cd; color: #9a6700; }
+        .phase_pill.timeup { background: #fde8e8; color: #b91c1c; }
+        .answered_counter_pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            background: #e8f8ec;
+            color: #1e7e34;
+        }
+        .kotak_opsi {
+            position: relative;
+            transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+        }
+        .kotak_opsi.opsi_benar {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 24px rgba(107, 212, 37, 0.85) !important;
+            transform: scale(1.02);
+            z-index: 2;
+        }
+        .kotak_opsi.opsi_salah {
+            opacity: 0.42;
+            filter: saturate(0.65);
+        }
+        .badge_opsi_hasil {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.28);
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+        .badge_sudah_jawab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #28a745;
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 800;
+            margin-left: 6px;
+        }
+        #gambarSoalLive {
+            cursor: zoom-in;
+            background: white;
+            padding: 6px;
+            border: 1px solid #eef0f5;
+        }
+        .modal_zoom {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 4, 24, 0.86);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9998;
+            cursor: zoom-out;
+        }
+        .modal_zoom img {
+            max-width: 95vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .btn_util_host {
+            background: #eef0f6;
+            color: #2F004F;
+            border: 1px solid #dce1ee;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn_util_host:hover { background: #e1e5f2; }
+        .mk_filter_bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 14px 0 6px 0;
+        }
+        .mk_pill {
+            border: 1px solid #d5cee8;
+            background: #f6f3fc;
+            color: #2F004F;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mk_pill:hover { background: #eadff9; }
+        .mk_pill.aktif {
+            background: #2F004F;
+            color: #ffffff;
+            border-color: #2F004F;
+            box-shadow: 0 4px 10px rgba(47, 0, 79, 0.22);
+        }
+        .mk_launch_bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            background: #f5f2fb;
+            border: 1px solid #e2daf2;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+        }
+        .mk_launch_bar label {
+            font-weight: 800;
+            color: #2F004F;
+        }
+        .mk_next_podium_card {
+            margin-top: 26px;
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 16px;
+            padding: 16px 20px;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        .mk_next_podium_row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+        .mk_select_podium {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2F004F;
+            background: white;
+        }
     </style>
 </head>
 <body>
-    <header id="headerAdmin"><h1 class="judul_game">Kahoot! Host Panel</h1></header>
-    <main style="max-width: 1200px;">
+    <header id="headerAdmin" class="header_bar">
+        <h1 class="judul_game">Kahoot! Host Panel</h1>
+        <div class="header_actions">
+            <a href="/" class="tombol_mini">🏠 Beranda</a>
+            <a href="/player.html" target="_blank" class="tombol_mini">📱 Layar Pemain</a>
+            <a href="/podium.html" target="_blank" class="tombol_mini">🏆 Podium</a>
+            <button type="button" id="btnToggleSoundHeader" class="tombol_mini">🔊 Suara: ON</button>
+        </div>
+    </header>
+    <main style="max-width: 1360px; padding: 1rem 1.5rem;">
         
         <section id="panelAdmin">
+            <div class="admin_topbar">
+                <div class="admin_stats_group">
+                    <span class="stat_chip" id="statJumlahSoal">📝 0 Soal</span>
+                    <span class="stat_chip" id="statPemainOnline">👥 0 Pemain Online</span>
+                </div>
+                <div class="url_chip">
+                    <span>🔗 Join Pemain: <span id="adminJoinUrl">Memuat URL...</span></span>
+                    <button type="button" id="btnCopyUrlAdmin" class="btn_salin">Salin</button>
+                </div>
+            </div>
             <h2>Manajemen Soal (CRUD - Tersimpan Permanen)</h2>
+            <div id="editBanner" class="edit_banner layar_sembunyi">
+                <span>✏️ Sedang Mengedit Soal</span>
+                <button type="button" id="btnBatalEdit" class="tombol tombol_hapus" style="padding: 5px 12px;">Batal Edit</button>
+            </div>
             <form id="formSoal" class="form_admin">
                 <input type="hidden" id="inputId">
+                <div class="grup_input penuh" style="background:none; border:none;">
+                    <label>Matakuliah / Topik Sesi:</label>
+                    <input type="text" id="inputMatakuliah" list="datalistMatakuliah" class="input_teks" placeholder="Contoh: Basis Data, Jaringan Komputer, Pemrograman Web..." value="Umum" required>
+                    <datalist id="datalistMatakuliah"></datalist>
+                </div>
                 <div class="grup_input penuh" style="background:none; border:none;"><label>Pertanyaan:</label><textarea id="inputTeks" class="input_teks" rows="2" required></textarea></div>
-                <div class="grup_input penuh" style="background:none; border:none;"><label>URL Gambar Utama Soal:</label><input type="text" id="inputGambar" class="input_teks"></div>
+                <div class="grup_input penuh" style="background:none; border:none;">
+                    <label>URL Gambar Utama Soal:</label>
+                    <input type="text" id="inputGambar" class="input_teks" placeholder="Contoh: /images/q1.png">
+                    <img id="previewGambarUtama" class="preview_img_form layar_sembunyi" alt="Preview Gambar Soal">
+                </div>
                 
-                <div class="grup_input"><label>🔴 Merah:</label><input type="text" id="optMerah" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgMerah" class="input_teks" placeholder="URL Gambar Merah (Opsional)"></div>
-                <div class="grup_input"><label>🔷 Biru:</label><input type="text" id="optBiru" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgBiru" class="input_teks" placeholder="URL Gambar Biru (Opsional)"></div>
-                <div class="grup_input"><label>🟡 Kuning:</label><input type="text" id="optKuning" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgKuning" class="input_teks" placeholder="URL Gambar Kuning (Opsional)"></div>
-                <div class="grup_input"><label>🟩 Hijau:</label><input type="text" id="optHijau" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgHijau" class="input_teks" placeholder="URL Gambar Hijau (Opsional)"></div>
+                <div class="grup_input grup_opsi_merah"><label>🔴 Merah:</label><input type="text" id="optMerah" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgMerah" class="input_teks" placeholder="URL Gambar Merah (Opsional)"></div>
+                <div class="grup_input grup_opsi_biru"><label>🔷 Biru:</label><input type="text" id="optBiru" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgBiru" class="input_teks" placeholder="URL Gambar Biru (Opsional)"></div>
+                <div class="grup_input grup_opsi_kuning"><label>🟡 Kuning:</label><input type="text" id="optKuning" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgKuning" class="input_teks" placeholder="URL Gambar Kuning (Opsional)"></div>
+                <div class="grup_input grup_opsi_hijau"><label>🟩 Hijau:</label><input type="text" id="optHijau" class="input_teks" placeholder="Teks Jawaban" required><input type="text" id="imgHijau" class="input_teks" placeholder="URL Gambar Hijau (Opsional)"></div>
                 
                 <div class="grup_input" style="background:none; border:none;"><label>Jawaban Benar:</label><select id="inputJawabanBenar" class="input_pilihan"><option value="Merah">Merah</option><option value="Biru">Biru</option><option value="Kuning">Kuning</option><option value="Hijau">Hijau</option></select></div>
                 <div class="grup_input" style="background:none; border:none;"><label>Waktu Baca (s):</label><input type="number" id="inputWaktuBaca" class="input_teks" value="5" min="1" required></div>
                 <div class="grup_input" style="background:none; border:none;"><label>Waktu Jawab (s):</label><input type="number" id="inputWaktuJawab" class="input_teks" value="15" min="5" required></div>
                 
-                <div class="grup_input penuh" style="background:none; border:none;"><button type="submit" class="tombol tombol_tambah">Simpan Soal Permanen</button></div>
+                <div class="grup_input penuh" style="background:none; border:none;"><button type="submit" id="btnSimpanSoal" class="tombol tombol_tambah">Simpan Soal Permanen</button></div>
             </form>
-            <h3>Daftar Soal</h3>
+            <div class="daftar_header_bar">
+                <h3>Daftar Soal <span id="badgeTotalSoal" style="font-size: 0.9rem; color: #666; font-weight: 600;"></span></h3>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" id="btnBuatMatakuliah" class="btn_util_host">➕ Buat File Matakuliah</button>
+                    <button type="button" id="btnImportMatakuliah" class="btn_util_host">📥 Import JSON</button>
+                    <input type="file" id="fileImportMatakuliah" accept=".json,application/json" class="layar_sembunyi">
+                    <button type="button" id="btnReloadFiles" class="btn_util_host">🔄 Muat Ulang File</button>
+                    <input type="text" id="cariSoalInput" class="input_teks input_cari_soal" placeholder="🔍 Cari pertanyaan...">
+                </div>
+            </div>
+            <div id="barMatakuliahAdmin" class="mk_filter_bar"></div>
+            <div id="barFileMatakuliahAktif" class="mk_launch_bar layar_sembunyi" style="padding: 8px 14px; margin-top: 6px;">
+                <span id="infoFileMatakuliah" style="font-size: 0.88rem; font-weight: 700; color: #2F004F;">📄 data/matakuliah/umum.json</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" id="btnRenameMatakuliah" class="btn_util_host">✏️ Ubah Nama</button>
+                    <a id="btnExportMatakuliah" href="#" class="btn_util_host" style="text-decoration:none;">📤 Export JSON</a>
+                    <button type="button" id="btnHapusMatakuliah" class="btn_util_host" style="background:#fde8e8; color:#b91c1c; border-color:#f5c2c7;">🗑️ Hapus File</button>
+                </div>
+            </div>
             <ul id="daftarSoalData" class="daftar_soal"></ul><br>
+            <div class="mk_launch_bar">
+                <label for="selectMatakuliahAdmin">📚 Matakuliah untuk Dimainkan:</label>
+                <select id="selectMatakuliahAdmin" class="input_pilihan" style="max-width: 360px; margin-top: 0;"></select>
+            </div>
             <button id="btnBukaLobby" class="tombol tombol_mulai" style="width: 100%; padding: 15px; font-size: 1.5rem;">▶ Buka Lobby & Tampilkan ke Proyektor</button>
         </section>
 
         <section id="panelLobby" class="layar_sembunyi">
             <h1 class="judul_lobby">Siap Bermain?</h1>
             <p class="instruksi_lobby">Buka browser di HP/Laptop dan masukkan nama Anda untuk bergabung!</p>
+            <div class="lobby_join_box">
+                <span>🔗 Alamat Game:</span>
+                <span id="lobbyJoinUrl" class="lobby_join_url">http://localhost:3000</span>
+                <button type="button" id="btnCopyUrlLobby" class="btn_salin">📋 Salin</button>
+                <span id="lobbyTotalSoal" class="stat_chip" style="background: rgba(255,255,255,0.16); color: white; border-color: rgba(255,255,255,0.28);">0 Soal Siap</span>
+                <select id="selectMatakuliahLobby" class="input_pilihan" style="width:auto; min-width:190px; margin-top:0; padding:6px 10px; font-size:0.9rem; font-weight:700;" title="Pilih Matakuliah Sesi"></select>
+            </div>
             <div id="jumlahPemain" style="font-size: 1.5rem; margin-bottom: 20px; font-weight: bold;">0 Pemain Bergabung</div>
             <div id="listNamaPemain" class="daftar_pemain_lobby"></div>
-            <div style="margin-top: 40px; display: flex; gap: 10px;">
+            <div style="margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
                 <button id="btnKembaliAdmin" class="tombol" style="background-color: rgba(255,255,255,0.2); color: white;">Kembali Edit Soal</button>
                 <button id="btnMulaiGame" class="tombol tombol_mulai" style="font-size: 1.5rem; padding: 15px 30px;">Mulai Game Sekarang!</button>
+                <button type="button" id="btnFullscreenLobby" class="tombol" style="background-color: rgba(255,255,255,0.16); color: white;">⛶ Layar Penuh</button>
             </div>
         </section>
 
         <section id="panelGame" class="layar_sembunyi" style="background: white;">
-            <h2 id="teksStatusGame" style="text-align: center; color: #666;">Menunggu Permainan Dimulai...</h2>
-            <h3 id="teksPertanyaanLive" class="judul_pertanyaan"></h3>
-            <img id="gambarSoalLive" class="gambar_soal layar_sembunyi" src="" alt="Gambar Soal Utama">
-            <div id="statusTimer" class="teks_timer"></div>
-            
-            <div id="opsiJawabanLive" class="kontainer_opsi layar_sembunyi">
-                <div class="kotak_opsi warna_merah">
-                    <div>▲ <span id="lblMerah"></span></div>
-                    <img id="gmbMerah" class="gambar_opsi layar_sembunyi" src="">
+            <div class="panel_soal_host">
+                <div class="host_game_topbar">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <span id="badgePhaseHost" class="phase_pill">⏳ MEMBACA</span>
+                        <span id="badgeMatakuliahHost" class="phase_pill" style="background:#e8f1ff; color:#154b8a;">📚 Umum</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <span id="badgeAnsweredHost" class="answered_counter_pill">✅ 0 / 0 Menjawab</span>
+                        <button type="button" id="btnToggleSoundGame" class="btn_util_host">🔊 Suara: ON</button>
+                        <button type="button" id="btnFullscreenGame" class="btn_util_host">⛶ Layar Penuh</button>
+                    </div>
                 </div>
-                <div class="kotak_opsi warna_biru">
-                    <div>◆ <span id="lblBiru"></span></div>
-                    <img id="gmbBiru" class="gambar_opsi layar_sembunyi" src="">
+                <h2 id="teksStatusGame" style="text-align: center; color: #666;">Menunggu Permainan Dimulai...</h2>
+                <h3 id="teksPertanyaanLive" class="judul_pertanyaan"></h3>
+                <img id="gambarSoalLive" class="gambar_soal layar_sembunyi" src="" alt="Gambar Soal Utama" title="Klik untuk memperbesar gambar">
+                <div id="statusTimer" class="teks_timer"></div>
+                <div class="timer_progress_wrap"><div id="hostTimerBar" class="timer_progress_bar"></div></div>
+                
+                <div id="opsiJawabanLive" class="kontainer_opsi layar_sembunyi">
+                    <div class="kotak_opsi warna_merah" data-warna="Merah">
+                        <div>▲ <span id="lblMerah"></span></div>
+                        <img id="gmbMerah" class="gambar_opsi layar_sembunyi" src="">
+                        <span class="badge_opsi_hasil layar_sembunyi" id="hasilMerah"></span>
+                    </div>
+                    <div class="kotak_opsi warna_biru" data-warna="Biru">
+                        <div>◆ <span id="lblBiru"></span></div>
+                        <img id="gmbBiru" class="gambar_opsi layar_sembunyi" src="">
+                        <span class="badge_opsi_hasil layar_sembunyi" id="hasilBiru"></span>
+                    </div>
+                    <div class="kotak_opsi warna_kuning" data-warna="Kuning">
+                        <div>● <span id="lblKuning"></span></div>
+                        <img id="gmbKuning" class="gambar_opsi layar_sembunyi" src="">
+                        <span class="badge_opsi_hasil layar_sembunyi" id="hasilKuning"></span>
+                    </div>
+                    <div class="kotak_opsi warna_hijau" data-warna="Hijau">
+                        <div>■ <span id="lblHijau"></span></div>
+                        <img id="gmbHijau" class="gambar_opsi layar_sembunyi" src="">
+                        <span class="badge_opsi_hasil layar_sembunyi" id="hasilHijau"></span>
+                    </div>
                 </div>
-                <div class="kotak_opsi warna_kuning">
-                    <div>● <span id="lblKuning"></span></div>
-                    <img id="gmbKuning" class="gambar_opsi layar_sembunyi" src="">
-                </div>
-                <div class="kotak_opsi warna_hijau">
-                    <div>■ <span id="lblHijau"></span></div>
-                    <img id="gmbHijau" class="gambar_opsi layar_sembunyi" src="">
+                
+                <div class="aksi_game_host">
+                    <button id="btnLanjutSoal" class="tombol tombol_mulai layar_sembunyi">Lanjut Soal Berikutnya</button>
+                    <button id="btnHentiPaksa" class="tombol tombol_berhenti">Henti Paksa & Kembali</button>
                 </div>
             </div>
-            
-            <div style="margin-top: 30px; text-align:center;">
-                <button id="btnLanjutSoal" class="tombol tombol_mulai layar_sembunyi">Lanjut Soal Berikutnya</button>
-                <button id="btnHentiPaksa" class="tombol tombol_berhenti">Henti Paksa & Kembali</button>
-            </div>
-            <hr style="margin: 20px 0;">
-            <h3>Leaderboard Sementara</h3><ul id="listPemain" class="daftar_soal"></ul>
+            <aside class="panel_skor_host">
+                <h3>🏆 Leaderboard Sementara</h3>
+                <ul id="listPemain" class="daftar_soal"></ul>
+            </aside>
         </section>
 
         <!-- PANEL BARU: PODIUM AKHIR GAME -->
         <section id="panelPodium" class="podium_container layar_sembunyi">
             <h1 class="podium_title">🏆 Klasemen Akhir 🏆</h1>
             <div id="podiumList" class="podium_list"></div>
-            <button id="btnSelesaiGame" class="tombol" style="margin-top: 40px; background-color: rgba(255,255,255,0.2); color: white; padding: 10px 30px; font-size: 1.2rem;">Tutup & Kembali ke Admin</button>
+            <div class="mk_next_podium_card">
+                <div style="font-weight: 800; font-size: 1.05rem;">📚 Sesi Selesai! Pilih Matakuliah Berikutnya:</div>
+                <div class="mk_next_podium_row">
+                    <select id="selectMatakuliahPodium" class="mk_select_podium"></select>
+                    <button type="button" id="btnMainMatakuliahBerikutnya" class="tombol tombol_mulai">▶ Buka Lobby Matakuliah Ini</button>
+                </div>
+            </div>
+            <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                <a href="/podium.html" target="_blank" class="tombol tombol_mulai" style="text-decoration: none; padding: 10px 25px; font-size: 1.2rem;">🏆 Buka Halaman Podium (Juara 1, 2, 3)</a>
+                <button id="btnSelesaiGame" class="tombol" style="background-color: rgba(255,255,255,0.2); color: white; padding: 10px 30px; font-size: 1.2rem;">Tutup & Kembali ke Admin</button>
+            </div>
         </section>
     </main>
+
+    <div id="modalZoomGambar" class="modal_zoom layar_sembunyi" title="Klik di mana saja untuk menutup">
+        <img id="modalZoomImg" src="" alt="Preview Diperbesar">
+    </div>
+    <div id="toastHost" class="toast_notif"></div>
 
     <script>
         const socket = io();
         let dbQuestions = [], visualCountdown;
-        
+        let lastPlayersObj = {};
+        let answeredPlayerIdSet = new Set();
+        let soundEnabled = localStorage.getItem('kahoot_sound') !== 'off';
+        let audioCtx = null;
+
+        function ensureAudioCtx() {
+            if (!soundEnabled) return null;
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+            return audioCtx;
+        }
+
+        function playTone(freq, duration = 0.12, type = 'sine', gainVal = 0.12, delay = 0) {
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+            gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + delay);
+            osc.stop(ctx.currentTime + delay + duration);
+        }
+
+        function playSfx(kind) {
+            if (!soundEnabled) return;
+            if (kind === 'tick') playTone(680, 0.06, 'triangle', 0.08);
+            else if (kind === 'start') { playTone(523, 0.1, 'sine', 0.12, 0); playTone(659, 0.14, 'sine', 0.14, 0.09); }
+            else if (kind === 'timeup') { playTone(440, 0.18, 'triangle', 0.15, 0); playTone(330, 0.28, 'triangle', 0.15, 0.14); }
+            else if (kind === 'finish') {
+                playTone(523, 0.14, 'triangle', 0.14, 0);
+                playTone(659, 0.14, 'triangle', 0.14, 0.12);
+                playTone(784, 0.14, 'triangle', 0.14, 0.24);
+                playTone(1046, 0.35, 'triangle', 0.16, 0.36);
+            }
+        }
+
+        function showToastHost(msg) {
+            const toast = document.getElementById('toastHost');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('tampil');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.remove('tampil'), 2500);
+        }
+
+        function updateSoundButtons() {
+            const label = soundEnabled ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+            const b1 = document.getElementById('btnToggleSoundHeader');
+            const b2 = document.getElementById('btnToggleSoundGame');
+            if (b1) b1.textContent = label;
+            if (b2) b2.textContent = label;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('kahoot_sound', soundEnabled ? 'on' : 'off');
+            updateSoundButtons();
+            if (soundEnabled) playSfx('start');
+            showToastHost(soundEnabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan');
+        }
+
+        updateSoundButtons();
+        document.getElementById('btnToggleSoundHeader').addEventListener('click', toggleSound);
+        document.getElementById('btnToggleSoundGame').addEventListener('click', toggleSound);
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+        document.getElementById('btnFullscreenLobby').addEventListener('click', toggleFullscreen);
+        document.getElementById('btnFullscreenGame').addEventListener('click', toggleFullscreen);
+
+        // Ambil Info URL LAN Server
+        let currentJoinUrl = window.location.origin;
+        fetch('/api/server-info')
+            .then(r => r.json())
+            .then(info => {
+                if (info && Array.isArray(info.urls) && info.urls.length > 0) {
+                    currentJoinUrl = info.urls[0];
+                }
+                document.getElementById('adminJoinUrl').textContent = currentJoinUrl;
+                document.getElementById('lobbyJoinUrl').textContent = currentJoinUrl;
+            })
+            .catch(() => {
+                document.getElementById('adminJoinUrl').textContent = currentJoinUrl;
+                document.getElementById('lobbyJoinUrl').textContent = currentJoinUrl;
+            });
+
+        function copyJoinUrl() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(currentJoinUrl)
+                    .then(() => showToastHost('Link join disalin: ' + currentJoinUrl))
+                    .catch(() => showToastHost('Link: ' + currentJoinUrl));
+            } else {
+                showToastHost('Link: ' + currentJoinUrl);
+            }
+        }
+        document.getElementById('btnCopyUrlAdmin').addEventListener('click', copyJoinUrl);
+        document.getElementById('btnCopyUrlLobby').addEventListener('click', copyJoinUrl);
+
+        // Preview gambar utama di form Admin
+        const inputGambarEl = document.getElementById('inputGambar');
+        const previewGambarUtama = document.getElementById('previewGambarUtama');
+        function refreshPreviewGambarForm() {
+            const val = (inputGambarEl.value || '').trim();
+            if (val) {
+                previewGambarUtama.src = val;
+                previewGambarUtama.classList.remove('layar_sembunyi');
+            } else {
+                previewGambarUtama.classList.add('layar_sembunyi');
+                previewGambarUtama.removeAttribute('src');
+            }
+        }
+        inputGambarEl.addEventListener('input', refreshPreviewGambarForm);
+        previewGambarUtama.addEventListener('error', () => previewGambarUtama.classList.add('layar_sembunyi'));
+
+        // Modal zoom gambar live
+        const modalZoom = document.getElementById('modalZoomGambar');
+        const modalZoomImg = document.getElementById('modalZoomImg');
+        document.getElementById('gambarSoalLive').addEventListener('click', () => {
+            const src = document.getElementById('gambarSoalLive').src;
+            if (src) {
+                modalZoomImg.src = src;
+                modalZoom.classList.remove('layar_sembunyi');
+            }
+        });
+        modalZoom.addEventListener('click', () => modalZoom.classList.add('layar_sembunyi'));
+
         const panelAdmin = document.getElementById('panelAdmin'), panelLobby = document.getElementById('panelLobby'), panelGame = document.getElementById('panelGame'), panelPodium = document.getElementById('panelPodium'), headerAdmin = document.getElementById('headerAdmin');
         const formSoal = document.getElementById('formSoal'), daftarSoalData = document.getElementById('daftarSoalData'), listNamaPemain = document.getElementById('listNamaPemain'), jumlahPemain = document.getElementById('jumlahPemain'), podiumList = document.getElementById('podiumList');
         const btnBukaLobby = document.getElementById('btnBukaLobby'), btnKembaliAdmin = document.getElementById('btnKembaliAdmin'), btnMulaiGame = document.getElementById('btnMulaiGame'), btnLanjutSoal = document.getElementById('btnLanjutSoal'), btnHentiPaksa = document.getElementById('btnHentiPaksa'), btnSelesaiGame = document.getElementById('btnSelesaiGame');
-        
-        socket.on('update-question-list', (questions) => { dbQuestions = questions; renderDaftarSoal(); });
+        const editBanner = document.getElementById('editBanner'), btnBatalEdit = document.getElementById('btnBatalEdit'), btnSimpanSoal = document.getElementById('btnSimpanSoal');
+        const cariSoalInput = document.getElementById('cariSoalInput');
+        const inputMatakuliah = document.getElementById('inputMatakuliah');
+        const datalistMatakuliah = document.getElementById('datalistMatakuliah');
+        const barMatakuliahAdmin = document.getElementById('barMatakuliahAdmin');
+        const btnRenameMatakuliah = document.getElementById('btnRenameMatakuliah');
+        const btnBuatMatakuliah = document.getElementById('btnBuatMatakuliah');
+        const btnImportMatakuliah = document.getElementById('btnImportMatakuliah');
+        const fileImportMatakuliah = document.getElementById('fileImportMatakuliah');
+        const btnReloadFiles = document.getElementById('btnReloadFiles');
+        const barFileMatakuliahAktif = document.getElementById('barFileMatakuliahAktif');
+        const infoFileMatakuliah = document.getElementById('infoFileMatakuliah');
+        const btnExportMatakuliah = document.getElementById('btnExportMatakuliah');
+        const btnHapusMatakuliah = document.getElementById('btnHapusMatakuliah');
+        const selectMatakuliahAdmin = document.getElementById('selectMatakuliahAdmin');
+        const selectMatakuliahLobby = document.getElementById('selectMatakuliahLobby');
+        const selectMatakuliahPodium = document.getElementById('selectMatakuliahPodium');
+        const btnMainMatakuliahBerikutnya = document.getElementById('btnMainMatakuliahBerikutnya');
+        let selectedFilterMatakuliah = 'ALL';
+        let serverActiveMatakuliah = 'ALL';
+        let matakuliahCourses = [];
+
+        cariSoalInput.addEventListener('input', renderDaftarSoal);
+
+        function resetModeFormSoal() {
+            formSoal.reset();
+            document.getElementById('inputId').value = "";
+            inputMatakuliah.value = selectedFilterMatakuliah !== 'ALL' ? selectedFilterMatakuliah : 'Umum';
+            editBanner.classList.add('layar_sembunyi');
+            btnSimpanSoal.textContent = 'Simpan Soal Permanen';
+            refreshPreviewGambarForm();
+        }
+        btnBatalEdit.addEventListener('click', resetModeFormSoal);
+
+        function populateMatakuliahSelect(selectEl, activeValue) {
+            if (!selectEl) return;
+            selectEl.innerHTML = '';
+            const optAll = document.createElement('option');
+            optAll.value = 'ALL';
+            optAll.textContent = `Semua Matakuliah (${dbQuestions.length} Soal)`;
+            selectEl.appendChild(optAll);
+
+            matakuliahCourses.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.name;
+                opt.textContent = `${c.name} (${c.count} Soal)`;
+                selectEl.appendChild(opt);
+            });
+            selectEl.value = activeValue && Array.from(selectEl.options).some(o => o.value === activeValue) ? activeValue : 'ALL';
+        }
+
+        function renderMatakuliahControls() {
+            // Datalist untuk form tambah/edit soal
+            datalistMatakuliah.innerHTML = '';
+            matakuliahCourses.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.name;
+                datalistMatakuliah.appendChild(opt);
+            });
+
+            // Filter pills di daftar soal
+            barMatakuliahAdmin.innerHTML = '';
+            const makePill = (val, label) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `mk_pill ${selectedFilterMatakuliah === val ? 'aktif' : ''}`.trim();
+                btn.textContent = label;
+                btn.onclick = () => {
+                    selectedFilterMatakuliah = val;
+                    if (!document.getElementById('inputId').value) {
+                        inputMatakuliah.value = val !== 'ALL' ? val : 'Umum';
+                    }
+                    socket.emit('set-matakuliah', val);
+                    renderMatakuliahControls();
+                    renderDaftarSoal();
+                };
+                return btn;
+            };
+            barMatakuliahAdmin.appendChild(makePill('ALL', `Semua (${dbQuestions.length})`));
+            matakuliahCourses.forEach(c => {
+                barMatakuliahAdmin.appendChild(makePill(c.name, `📚 ${c.name} (${c.count})`));
+            });
+
+            const selectedCourseObj = matakuliahCourses.find(c => c.name === selectedFilterMatakuliah);
+            if (selectedFilterMatakuliah !== 'ALL' && selectedCourseObj) {
+                barFileMatakuliahAktif.classList.remove('layar_sembunyi');
+                infoFileMatakuliah.textContent = `📄 File: data/matakuliah/${selectedCourseObj.fileName || 'matakuliah.json'} (${selectedCourseObj.count} soal)`;
+                btnExportMatakuliah.href = `/api/matakuliah/${encodeURIComponent(selectedCourseObj.name)}/export`;
+            } else {
+                barFileMatakuliahAktif.classList.add('layar_sembunyi');
+            }
+
+            populateMatakuliahSelect(selectMatakuliahAdmin, serverActiveMatakuliah);
+            populateMatakuliahSelect(selectMatakuliahLobby, serverActiveMatakuliah);
+            populateMatakuliahSelect(selectMatakuliahPodium, serverActiveMatakuliah);
+
+            const activeCourseObj = matakuliahCourses.find(c => c.name === serverActiveMatakuliah);
+            const activeCount = serverActiveMatakuliah === 'ALL' ? dbQuestions.length : (activeCourseObj ? activeCourseObj.count : 0);
+            const activeLabel = serverActiveMatakuliah === 'ALL' ? 'Semua Matakuliah' : serverActiveMatakuliah;
+            document.getElementById('lobbyTotalSoal').textContent = `📚 ${activeLabel} • ${activeCount} Soal Siap`;
+        }
+
+        function handleSelectMatakuliahChange(val) {
+            selectedFilterMatakuliah = val;
+            socket.emit('set-matakuliah', val);
+            renderMatakuliahControls();
+            renderDaftarSoal();
+        }
+        selectMatakuliahAdmin.addEventListener('change', (e) => handleSelectMatakuliahChange(e.target.value));
+        selectMatakuliahLobby.addEventListener('change', (e) => handleSelectMatakuliahChange(e.target.value));
+
+        btnRenameMatakuliah.addEventListener('click', () => {
+            if (selectedFilterMatakuliah === 'ALL') return;
+            const baru = prompt(`Ubah nama matakuliah "${selectedFilterMatakuliah}" menjadi:`, selectedFilterMatakuliah);
+            if (baru && baru.trim() && baru.trim() !== selectedFilterMatakuliah) {
+                const cleanNew = baru.trim();
+                socket.emit('rename-matakuliah', { oldName: selectedFilterMatakuliah, newName: cleanNew });
+                selectedFilterMatakuliah = cleanNew;
+                showToastHost(`Matakuliah diubah menjadi "${cleanNew}"`);
+            }
+        });
+
+        btnBuatMatakuliah.addEventListener('click', () => {
+            const nama = prompt('Masukkan nama matakuliah baru (akan dibuatkan file .json sendiri):');
+            if (nama && nama.trim()) {
+                const cleanName = nama.trim();
+                selectedFilterMatakuliah = cleanName;
+                inputMatakuliah.value = cleanName;
+                socket.emit('create-matakuliah', cleanName);
+                showToastHost(`File matakuliah "${cleanName}" dibuat!`);
+            }
+        });
+
+        btnReloadFiles.addEventListener('click', () => {
+            socket.emit('reload-matakuliah-files');
+            showToastHost('File soal di folder data/matakuliah dimuat ulang!');
+        });
+
+        btnHapusMatakuliah.addEventListener('click', () => {
+            if (selectedFilterMatakuliah === 'ALL') return;
+            if (confirm(`Hapus permanen file matakuliah "${selectedFilterMatakuliah}" beserta seluruh soal di dalamnya?`)) {
+                const target = selectedFilterMatakuliah;
+                selectedFilterMatakuliah = 'ALL';
+                socket.emit('delete-matakuliah', target);
+                showToastHost(`File matakuliah "${target}" dihapus.`);
+            }
+        });
+
+        btnImportMatakuliah.addEventListener('click', () => fileImportMatakuliah.click());
+        fileImportMatakuliah.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || ''));
+                    const defaultName = file.name.replace(/\.json$/i, '').replace(/[-_]+/g, ' ').trim() || 'Impor Baru';
+                    let mkName = defaultName;
+                    let list = [];
+                    if (Array.isArray(parsed)) {
+                        list = parsed;
+                    } else if (parsed && typeof parsed === 'object') {
+                        mkName = (parsed.matakuliah || '').trim() || defaultName;
+                        list = Array.isArray(parsed.questions) ? parsed.questions : [];
+                    }
+                    if (list.length === 0) {
+                        alert('File JSON tidak berisi array soal yang valid!');
+                        return;
+                    }
+                    const finalName = prompt(`Simpan ${list.length} soal ini ke matakuliah:`, mkName);
+                    if (finalName && finalName.trim()) {
+                        selectedFilterMatakuliah = finalName.trim();
+                        socket.emit('import-matakuliah', {
+                            matakuliah: finalName.trim(),
+                            questions: list,
+                            replace: false
+                        });
+                        showToastHost(`${list.length} soal diimpor ke "${finalName.trim()}"!`);
+                    }
+                } catch (err) {
+                    alert('Gagal membaca file JSON: ' + err.message);
+                } finally {
+                    fileImportMatakuliah.value = '';
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        btnMainMatakuliahBerikutnya.addEventListener('click', () => {
+            const chosen = selectMatakuliahPodium.value || 'ALL';
+            selectedFilterMatakuliah = chosen;
+            socket.emit('force-stop', { nextMatakuliah: chosen });
+            panelPodium.classList.add('layar_sembunyi');
+            headerAdmin.classList.add('layar_sembunyi');
+            panelAdmin.classList.add('layar_sembunyi');
+            panelLobby.classList.remove('layar_sembunyi');
+            socket.emit('request-players-update');
+            showToastHost(`Sesi baru siap: ${chosen === 'ALL' ? 'Semua Matakuliah' : chosen}`);
+        });
+
+        socket.on('matakuliah-changed', (payload) => {
+            if (!payload) return;
+            serverActiveMatakuliah = payload.activeMatakuliah || 'ALL';
+            matakuliahCourses = Array.isArray(payload.courses) ? payload.courses : [];
+            if (selectedFilterMatakuliah !== 'ALL' && !matakuliahCourses.some(c => c.name === selectedFilterMatakuliah)) {
+                selectedFilterMatakuliah = 'ALL';
+            }
+            renderMatakuliahControls();
+            renderDaftarSoal();
+        });
+
+        socket.on('host-error', (msg) => {
+            alert(msg || 'Terjadi kesalahan pada sesi.');
+        });
+
+        socket.on('update-question-list', (questions) => {
+            dbQuestions = questions;
+            document.getElementById('statJumlahSoal').textContent = `📝 ${dbQuestions.length} Soal`;
+            document.getElementById('badgeTotalSoal').textContent = `(${dbQuestions.length})`;
+            renderMatakuliahControls();
+            renderDaftarSoal();
+        });
+
         formSoal.addEventListener('submit', (e) => {
             e.preventDefault();
+            const isEditing = Boolean(document.getElementById('inputId').value);
+            const mkName = (inputMatakuliah.value || '').trim() || 'Umum';
             socket.emit('save-question', {
                 id: document.getElementById('inputId').value || null,
+                matakuliah: mkName,
                 text: document.getElementById('inputTeks').value, image: document.getElementById('inputGambar').value,
                 optMerah: document.getElementById('optMerah').value, imgMerah: document.getElementById('imgMerah').value,
                 optBiru: document.getElementById('optBiru').value, imgBiru: document.getElementById('imgBiru').value,
@@ -115,68 +979,249 @@
                 correctAnswer: document.getElementById('inputJawabanBenar').value,
                 readTime: parseInt(document.getElementById('inputWaktuBaca').value), answerTime: parseInt(document.getElementById('inputWaktuJawab').value)
             });
-            formSoal.reset(); document.getElementById('inputId').value = "";
+            resetModeFormSoal();
+            showToastHost(isEditing ? 'Perubahan soal disimpan!' : `Soal baru ditambahkan ke "${mkName}"!`);
         });
 
         function renderDaftarSoal() {
             daftarSoalData.innerHTML = '';
-            dbQuestions.forEach((q, i) => {
-                const li = document.createElement('li'); li.className = 'item_soal';
-                li.innerHTML = `<div><strong>${i + 1}. ${q.text}</strong></div>
-                    <div class="aksi_soal"><button class="tombol tombol_edit" onclick="editSoal('${q.id}')">Edit</button><button class="tombol tombol_hapus" onclick="hapusSoal('${q.id}')">Hapus</button></div>`;
+            const keyword = (cariSoalInput.value || '').trim().toLowerCase();
+            const colorClassMap = { Merah: 'badge_merah', Biru: 'badge_biru', Kuning: 'badge_kuning', Hijau: 'badge_hijau' };
+
+            const filtered = dbQuestions.filter(q => {
+                const matchMk = selectedFilterMatakuliah === 'ALL' || (q.matakuliah || 'Umum') === selectedFilterMatakuliah;
+                const matchText = !keyword || (q.text || '').toLowerCase().includes(keyword) || (q.matakuliah || '').toLowerCase().includes(keyword);
+                return matchMk && matchText;
+            });
+            if (filtered.length === 0) {
+                const emptyLi = document.createElement('li');
+                emptyLi.className = 'item_soal';
+                emptyLi.style.justifyContent = 'center';
+                emptyLi.style.color = '#777';
+                emptyLi.textContent = keyword ? 'Tidak ada soal yang cocok dengan pencarian.' : 'Belum ada soal untuk matakuliah ini.';
+                daftarSoalData.appendChild(emptyLi);
+                return;
+            }
+
+            filtered.forEach((q, idxInFilter) => {
+                const li = document.createElement('li');
+                li.className = 'item_soal';
+
+                const infoWrap = document.createElement('div');
+                infoWrap.className = 'soal_info_wrap';
+
+                if (q.image) {
+                    const thumb = document.createElement('img');
+                    thumb.className = 'soal_thumb_mini';
+                    thumb.src = q.image;
+                    thumb.alt = 'Thumb';
+                    thumb.onerror = () => thumb.remove();
+                    infoWrap.appendChild(thumb);
+                }
+
+                const textCol = document.createElement('div');
+                textCol.style.minWidth = '0';
+
+                const titleEl = document.createElement('div');
+                const strongEl = document.createElement('strong');
+                strongEl.textContent = `${idxInFilter + 1}. ${q.text}`;
+                titleEl.appendChild(strongEl);
+                textCol.appendChild(titleEl);
+
+                const meta = document.createElement('div');
+                meta.className = 'soal_meta_badges';
+                const mkBadge = document.createElement('span');
+                mkBadge.className = 'badge_pill';
+                mkBadge.style.cssText = 'padding:2px 8px; font-size:0.76rem; background:#ede7f6; color:#2F004F;';
+                mkBadge.textContent = `📚 ${q.matakuliah || 'Umum'}`;
+                const ansBadge = document.createElement('span');
+                ansBadge.className = `badge_pill ${colorClassMap[q.correctAnswer] || ''}`;
+                ansBadge.style.padding = '2px 8px';
+                ansBadge.style.fontSize = '0.76rem';
+                ansBadge.textContent = `Benar: ${q.correctAnswer}`;
+                const timeSpan = document.createElement('span');
+                timeSpan.textContent = `⏱️ Baca ${q.readTime}s • Jawab ${q.answerTime}s`;
+                meta.appendChild(mkBadge);
+                meta.appendChild(ansBadge);
+                meta.appendChild(timeSpan);
+                textCol.appendChild(meta);
+
+                infoWrap.appendChild(textCol);
+
+                const aksiDiv = document.createElement('div');
+                aksiDiv.className = 'aksi_soal';
+                const btnEdit = document.createElement('button');
+                btnEdit.className = 'tombol tombol_edit';
+                btnEdit.textContent = 'Edit';
+                btnEdit.onclick = () => editSoal(q.id);
+                const btnDel = document.createElement('button');
+                btnDel.className = 'tombol tombol_hapus';
+                btnDel.textContent = 'Hapus';
+                btnDel.onclick = () => hapusSoal(q.id);
+                aksiDiv.appendChild(btnEdit);
+                aksiDiv.appendChild(btnDel);
+
+                li.appendChild(infoWrap);
+                li.appendChild(aksiDiv);
                 daftarSoalData.appendChild(li);
             });
         }
+
         window.editSoal = (id) => {
             const q = dbQuestions.find(x => x.id === id);
             if(q) { 
-                document.getElementById('inputId').value = q.id; document.getElementById('inputTeks').value = q.text; document.getElementById('inputGambar').value = q.image; 
+                document.getElementById('inputId').value = q.id;
+                inputMatakuliah.value = q.matakuliah || 'Umum';
+                document.getElementById('inputTeks').value = q.text; document.getElementById('inputGambar').value = q.image || ''; 
                 document.getElementById('optMerah').value = q.optMerah; document.getElementById('imgMerah').value = q.imgMerah || '';
                 document.getElementById('optBiru').value = q.optBiru; document.getElementById('imgBiru').value = q.imgBiru || '';
                 document.getElementById('optKuning').value = q.optKuning; document.getElementById('imgKuning').value = q.imgKuning || '';
                 document.getElementById('optHijau').value = q.optHijau; document.getElementById('imgHijau').value = q.imgHijau || '';
                 document.getElementById('inputJawabanBenar').value = q.correctAnswer; document.getElementById('inputWaktuBaca').value = q.readTime; document.getElementById('inputWaktuJawab').value = q.answerTime; 
+                editBanner.classList.remove('layar_sembunyi');
+                btnSimpanSoal.textContent = 'Simpan Perubahan Soal';
+                refreshPreviewGambarForm();
+                formSoal.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         };
-        window.hapusSoal = (id) => { if(confirm('Hapus soal?')) socket.emit('delete-question', id); };
+        window.hapusSoal = (id) => {
+            if(confirm('Hapus soal?')) {
+                socket.emit('delete-question', id);
+                showToastHost('Soal dihapus.');
+            }
+        };
 
         btnBukaLobby.addEventListener('click', () => {
-            if (dbQuestions.length === 0) return alert("Belum ada soal!");
+            const activeCount = serverActiveMatakuliah === 'ALL'
+                ? dbQuestions.length
+                : dbQuestions.filter(q => (q.matakuliah || 'Umum') === serverActiveMatakuliah).length;
+            if (activeCount === 0) return alert("Belum ada soal untuk matakuliah yang dipilih!");
+            ensureAudioCtx();
             panelAdmin.classList.add('layar_sembunyi'); headerAdmin.classList.add('layar_sembunyi'); panelLobby.classList.remove('layar_sembunyi');
             socket.emit('request-players-update'); 
         });
         btnKembaliAdmin.addEventListener('click', () => { panelLobby.classList.add('layar_sembunyi'); panelAdmin.classList.remove('layar_sembunyi'); headerAdmin.classList.remove('layar_sembunyi'); });
-        btnMulaiGame.addEventListener('click', () => { panelLobby.classList.add('layar_sembunyi'); panelGame.classList.remove('layar_sembunyi'); socket.emit('next-question'); });
-        btnHentiPaksa.addEventListener('click', () => { if(confirm("Hentikan permainan paksa?")) { socket.emit('force-stop'); panelGame.classList.add('layar_sembunyi'); panelLobby.classList.remove('layar_sembunyi'); } });
+        btnMulaiGame.addEventListener('click', () => {
+            ensureAudioCtx();
+            panelLobby.classList.add('layar_sembunyi'); panelGame.classList.remove('layar_sembunyi');
+            socket.emit('next-question');
+        });
+        btnHentiPaksa.addEventListener('click', () => {
+            if(confirm("Hentikan permainan paksa?")) {
+                clearInterval(visualCountdown);
+                socket.emit('force-stop');
+                panelGame.classList.add('layar_sembunyi');
+                panelLobby.classList.remove('layar_sembunyi');
+            }
+        });
         btnLanjutSoal.addEventListener('click', () => { btnLanjutSoal.classList.add('layar_sembunyi'); socket.emit('next-question'); });
         btnSelesaiGame.addEventListener('click', () => { socket.emit('force-stop'); panelPodium.classList.add('layar_sembunyi'); panelAdmin.classList.remove('layar_sembunyi'); headerAdmin.classList.remove('layar_sembunyi'); });
 
-        socket.on('update-players', (players) => {
+        function renderPlayersUI(players) {
+            lastPlayersObj = players || {};
             listNamaPemain.innerHTML = '';
-            const playerArray = Object.values(players);
-            jumlahPemain.innerText = `${playerArray.length} Pemain Bergabung`;
-            playerArray.forEach(p => {
-                const div = document.createElement('div'); div.className = 'nama_pemain'; div.innerText = p.name;
+            const playerEntries = Object.entries(lastPlayersObj);
+            jumlahPemain.innerText = `${playerEntries.length} Pemain Bergabung`;
+            document.getElementById('statPemainOnline').textContent = `👥 ${playerEntries.length} Pemain Online`;
+
+            playerEntries.forEach(([pid, p]) => {
+                const div = document.createElement('div');
+                div.className = 'nama_pemain';
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = p.name;
+                const kickBtn = document.createElement('button');
+                kickBtn.type = 'button';
+                kickBtn.className = 'btn_kick_pemain';
+                kickBtn.title = 'Keluarkan pemain';
+                kickBtn.textContent = '×';
+                kickBtn.onclick = () => {
+                    if (confirm(`Keluarkan "${p.name}" dari lobby?`)) {
+                        socket.emit('kick-player', pid);
+                    }
+                };
+                div.appendChild(nameSpan);
+                div.appendChild(kickBtn);
                 listNamaPemain.appendChild(div);
             });
-            const listPemainLeaderboard = document.getElementById('listPemain'); listPemainLeaderboard.innerHTML = '';
-            const sortedPlayers = playerArray.sort((a, b) => b.score - a.score);
-            sortedPlayers.forEach(p => { 
-                const li = document.createElement('li'); li.className = 'item_soal'; 
-                li.innerHTML = `<b>${p.name}</b> <span>${p.score} Pts</span>`; listPemainLeaderboard.appendChild(li); 
+
+            const listPemainLeaderboard = document.getElementById('listPemain');
+            listPemainLeaderboard.innerHTML = '';
+            const sortedPlayers = playerEntries
+                .map(([id, data]) => ({ id, ...data }))
+                .sort((a, b) => b.score - a.score);
+
+            sortedPlayers.forEach((p, idx) => { 
+                const li = document.createElement('li'); li.className = 'item_soal';
+                const left = document.createElement('span');
+                const rank = document.createElement('strong');
+                const medal = idx === 0 ? '🥇 ' : idx === 1 ? '🥈 ' : idx === 2 ? '🥉 ' : `#${idx + 1} `;
+                rank.textContent = medal;
+                left.appendChild(rank);
+                left.appendChild(document.createTextNode(p.name));
+                if (answeredPlayerIdSet.has(p.id)) {
+                    const chk = document.createElement('span');
+                    chk.className = 'badge_sudah_jawab';
+                    chk.title = 'Sudah menjawab';
+                    chk.textContent = '✓';
+                    left.appendChild(chk);
+                }
+                const right = document.createElement('span');
+                right.textContent = `${p.score} Pts`;
+                li.appendChild(left);
+                li.appendChild(right);
+                listPemainLeaderboard.appendChild(li); 
             });
+        }
+
+        socket.on('update-players', renderPlayersUI);
+
+        socket.on('answer-progress', (prog) => {
+            if (!prog) return;
+            answeredPlayerIdSet = new Set(prog.answeredPlayerIds || []);
+            const el = document.getElementById('badgeAnsweredHost');
+            if (el) el.textContent = `✅ ${prog.answeredCount || 0} / ${prog.totalPlayers || 0} Menjawab`;
+            renderPlayersUI(lastPlayersObj);
         });
 
-        function jalankanTimer(durasi, teks) {
-            clearInterval(visualCountdown); let s = durasi; document.getElementById('statusTimer').innerText = `${teks} ${s}`;
+        function jalankanTimer(durasi, teks, totalDurasi = durasi) {
+            clearInterval(visualCountdown);
+            let s = Math.max(0, parseInt(durasi, 10) || 0);
+            const maxS = Math.max(1, parseInt(totalDurasi, 10) || s || 1);
+            const bar = document.getElementById('hostTimerBar');
+            const updateView = () => {
+                document.getElementById('statusTimer').innerText = `${teks} ${s}`;
+                if (bar) bar.style.width = `${Math.max(0, Math.min(100, (s / maxS) * 100))}%`;
+            };
+            updateView();
             visualCountdown = setInterval(() => { 
                 s--; 
-                if(s >= 0) document.getElementById('statusTimer').innerText = `${teks} ${s}`; 
-                else clearInterval(visualCountdown); 
+                if (s >= 0) {
+                    updateView();
+                    if (s > 0 && s <= 5 && teks.includes('SISA WAKTU')) playSfx('tick');
+                } else {
+                    clearInterval(visualCountdown);
+                }
             }, 1000);
         }
 
-        socket.on('phase-reading', (d) => {
+        function resetHighlightOpsiHost() {
+            document.querySelectorAll('#opsiJawabanLive .kotak_opsi').forEach(box => {
+                box.classList.remove('opsi_benar', 'opsi_salah');
+            });
+            ['Merah', 'Biru', 'Kuning', 'Hijau'].forEach(w => {
+                const badge = document.getElementById('hasil' + w);
+                if (badge) {
+                    badge.classList.add('layar_sembunyi');
+                    badge.textContent = '';
+                }
+            });
+        }
+
+        function renderQuestionHost(d) {
+            resetHighlightOpsiHost();
+            btnLanjutSoal.classList.add('layar_sembunyi');
+            const badgeMk = document.getElementById('badgeMatakuliahHost');
+            if (badgeMk) badgeMk.textContent = `📚 ${d.matakuliah || serverActiveMatakuliah || 'Umum'}`;
             document.getElementById('teksStatusGame').innerText = `Soal ${d.questionNumber} dari ${d.totalQuestions}`;
             document.getElementById('teksPertanyaanLive').innerText = d.question;
             const qImg = document.getElementById('gambarSoalLive');
@@ -187,7 +1232,6 @@
             document.getElementById('lblKuning').innerText = d.optKuning; 
             document.getElementById('lblHijau').innerText = d.optHijau;
             
-            // Set Option Images
             const setOpsiGambar = (id, imgUrl) => {
                 const el = document.getElementById(id);
                 if (imgUrl) { el.src = imgUrl; el.classList.remove('layar_sembunyi'); }
@@ -199,26 +1243,124 @@
             setOpsiGambar('gmbHijau', d.imgHijau);
 
             document.getElementById('opsiJawabanLive').classList.replace('layar_sembunyi', 'layar_flex');
-            jalankanTimer(d.time, "MEMBACA:");
+        }
+
+        socket.on('phase-reading', (d) => {
+            answeredPlayerIdSet.clear();
+            const phasePill = document.getElementById('badgePhaseHost');
+            phasePill.className = 'phase_pill';
+            phasePill.textContent = '⏳ MEMBACA SOAL';
+            renderQuestionHost(d);
+            jalankanTimer(d.time, "MEMBACA:", d.time);
         });
 
-        socket.on('phase-answering', (d) => { jalankanTimer(d.time, "SISA WAKTU:"); });
-        socket.on('time-up', () => { 
+        socket.on('phase-answering', (d) => {
+            const phasePill = document.getElementById('badgePhaseHost');
+            phasePill.className = 'phase_pill answering';
+            phasePill.textContent = '⚡ WAKTU MENJAWAB';
+            playSfx('start');
+            jalankanTimer(d.time, "SISA WAKTU:", d.time);
+        });
+
+        function applyTimeUpUI(data) {
             clearInterval(visualCountdown);
+            const bar = document.getElementById('hostTimerBar');
+            if (bar) bar.style.width = '0%';
+            const phasePill = document.getElementById('badgePhaseHost');
+            phasePill.className = 'phase_pill timeup';
+            phasePill.textContent = '🔔 WAKTU HABIS';
             document.getElementById('statusTimer').innerText = "WAKTU HABIS / SEMUA MENJAWAB!"; 
-            btnLanjutSoal.classList.remove('layar_sembunyi'); 
+            btnLanjutSoal.classList.remove('layar_sembunyi');
+
+            if (data && data.correctAnswer) {
+                const counts = data.answerCounts || {};
+                document.querySelectorAll('#opsiJawabanLive .kotak_opsi').forEach(box => {
+                    const w = box.getAttribute('data-warna');
+                    const isCorrect = w === data.correctAnswer;
+                    box.classList.toggle('opsi_benar', isCorrect);
+                    box.classList.toggle('opsi_salah', !isCorrect);
+                    const badge = document.getElementById('hasil' + w);
+                    if (badge) {
+                        const c = counts[w] || 0;
+                        badge.textContent = isCorrect ? `✓ BENAR • ${c} pilih` : `${c} pilih`;
+                        badge.classList.remove('layar_sembunyi');
+                    }
+                });
+            }
+        }
+
+        socket.on('time-up', (data) => {
+            playSfx('timeup');
+            applyTimeUpUI(data);
         });
         
-        socket.on('quiz-finished', (finalLeaderboard) => { 
+        function renderFinalPodiumHost(finalLeaderboard) {
+            panelAdmin.classList.add('layar_sembunyi');
+            panelLobby.classList.add('layar_sembunyi');
             panelGame.classList.add('layar_sembunyi');
+            headerAdmin.classList.add('layar_sembunyi');
             panelPodium.classList.remove('layar_sembunyi');
             
             podiumList.innerHTML = '';
-            finalLeaderboard.forEach(p => {
+            (finalLeaderboard || []).forEach(p => {
                 let rankClass = p.rank <= 3 ? `rank-${p.rank}` : '';
                 let medal = p.rank === 1 ? '🥇' : p.rank === 2 ? '🥈' : p.rank === 3 ? '🥉' : `#${p.rank}`;
-                podiumList.innerHTML += `<div class="podium_item ${rankClass}"><span>${medal} ${p.name}</span><span>${p.score} Pts</span></div>`;
+                const item = document.createElement('div');
+                item.className = `podium_item ${rankClass}`.trim();
+                const left = document.createElement('span');
+                left.textContent = `${medal} ${p.name}`;
+                const right = document.createElement('span');
+                right.textContent = `${p.score} Pts`;
+                item.appendChild(left);
+                item.appendChild(right);
+                podiumList.appendChild(item);
             });
+        }
+
+        socket.on('quiz-finished', (finalLeaderboard) => { 
+            playSfx('finish');
+            renderFinalPodiumHost(finalLeaderboard);
+        });
+
+        // Pulihkan state host jika halaman di-refresh saat kuis sedang berlangsung
+        socket.emit('get-host-state');
+        socket.on('host-state', (st) => {
+            if (!st) return;
+            if (st.answerProgress) {
+                answeredPlayerIdSet = new Set(st.answerProgress.answeredPlayerIds || []);
+                document.getElementById('badgeAnsweredHost').textContent =
+                    `✅ ${st.answerProgress.answeredCount || 0} / ${st.answerProgress.totalPlayers || 0} Menjawab`;
+            }
+            if (st.lastFinalLeaderboard) {
+                renderFinalPodiumHost(st.lastFinalLeaderboard);
+            } else if (st.phase === 'reading' && st.questionPayload) {
+                panelAdmin.classList.add('layar_sembunyi');
+                headerAdmin.classList.add('layar_sembunyi');
+                panelLobby.classList.add('layar_sembunyi');
+                panelGame.classList.remove('layar_sembunyi');
+                const phasePill = document.getElementById('badgePhaseHost');
+                phasePill.className = 'phase_pill';
+                phasePill.textContent = '⏳ MEMBACA SOAL';
+                renderQuestionHost(st.questionPayload);
+                jalankanTimer(st.remainingTime, "MEMBACA:", st.remainingTime || 1);
+            } else if (st.phase === 'answering' && st.questionPayload) {
+                panelAdmin.classList.add('layar_sembunyi');
+                headerAdmin.classList.add('layar_sembunyi');
+                panelLobby.classList.add('layar_sembunyi');
+                panelGame.classList.remove('layar_sembunyi');
+                const phasePill = document.getElementById('badgePhaseHost');
+                phasePill.className = 'phase_pill answering';
+                phasePill.textContent = '⚡ WAKTU MENJAWAB';
+                renderQuestionHost(st.questionPayload);
+                jalankanTimer(st.remainingTime, "SISA WAKTU:", st.remainingTime || 1);
+            } else if (st.lastTimeUpPayload && st.questionPayload) {
+                panelAdmin.classList.add('layar_sembunyi');
+                headerAdmin.classList.add('layar_sembunyi');
+                panelLobby.classList.add('layar_sembunyi');
+                panelGame.classList.remove('layar_sembunyi');
+                renderQuestionHost(st.questionPayload);
+                applyTimeUpUI(st.lastTimeUpPayload);
+            }
         });
     </script>
 </body>

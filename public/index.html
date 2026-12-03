@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kahoot! Lokal - Beranda</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        .portal_wrap {
+            min-height: calc(100vh - 88px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+        .portal_hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .portal_hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+            margin-bottom: 0.6rem;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+        }
+        .portal_hero p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+        .portal_live_pills {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .portal_pill {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            backdrop-filter: blur(6px);
+        }
+        .portal_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+        .portal_card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            animation: fadeSlideUp 0.35s ease-out;
+        }
+        .portal_card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.3);
+        }
+        .portal_card.utama {
+            border: 3px solid #6BD425;
+        }
+        .portal_icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.6rem;
+        }
+        .portal_card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.35rem;
+            color: #2F004F;
+            margin-bottom: 0.5rem;
+        }
+        .portal_card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
+        }
+        .portal_shapes {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+        .shape_dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header_bar">
+        <h1 class="judul_game">Kahoot! Lokal</h1>
+    </header>
+    <main class="portal_wrap">
+        <div class="portal_hero">
+            <h2>Kuis Interaktif Jaringan Lokal (LAN)</h2>
+            <p>Pilih peran Anda untuk memulai atau bergabung ke dalam sesi kuis.</p>
+            <div class="portal_live_pills">
+                <span class="portal_pill" id="portalStatSoal">📝 Memuat soal...</span>
+                <span class="portal_pill" id="portalStatPemain">👥 0 Pemain Online</span>
+            </div>
+            <div id="portalResumeBanner" class="layar_sembunyi" style="margin-top: 14px;">
+                <a href="/player.html" class="tombol tombol_mulai" style="display:inline-block; text-decoration:none; border-radius:999px; padding:10px 22px;">
+                    ▶ Lanjutkan Sesi Pemain: <span id="portalResumeNama"></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="portal_grid">
+            <article class="portal_card utama">
+                <div>
+                    <div class="portal_icon">🎮</div>
+                    <div class="portal_shapes">
+                        <span class="shape_dot warna_merah">▲</span>
+                        <span class="shape_dot warna_biru">◆</span>
+                        <span class="shape_dot warna_kuning">●</span>
+                        <span class="shape_dot warna_hijau">■</span>
+                    </div>
+                    <h3>Gabung Sebagai Pemain</h3>
+                    <p>Masuk menggunakan nama panggilan Anda dari HP atau laptop untuk menjawab soal kuis secara real-time.</p>
+                </div>
+                <div>
+                    <input type="text" id="quickNamaInput" class="input_teks" placeholder="Ketik Nama Panggilan..." maxlength="24" style="text-align:center; font-weight:700; margin-bottom:10px;">
+                    <a href="/player.html" id="btnPortalPlayer" class="tombol tombol_mulai" style="display:block; text-decoration:none;">Masuk Layar Pemain →</a>
+                </div>
+            </article>
+
+            <article class="portal_card">
+                <div>
+                    <div class="portal_icon">🎛️</div>
+                    <h3>Host & Manajemen Soal</h3>
+                    <p>Kelola daftar soal (CRUD permanen), buka lobby proyektor, jalankan timer, dan pantau leaderboard langsung.</p>
+                </div>
+                <a href="/host.html" class="tombol tombol_tambah" style="display:block; text-decoration:none;">Buka Host Panel →</a>
+            </article>
+
+            <article class="portal_card">
+                <div>
+                    <div class="portal_icon">🏆</div>
+                    <h3>Podium Juara 1, 2, 3</h3>
+                    <p>Tampilkan panggung penghargaan pemenang kuis lengkap dengan animasi podium dan selebrasi konfeti.</p>
+                </div>
+                <a href="/podium.html" class="tombol" style="display:block; text-decoration:none; background:#F49F0A; color:#2F004F;">Buka Halaman Podium →</a>
+            </article>
+        </div>
+    </main>
+
+    <script>
+        const socket = io();
+        const quickNamaInput = document.getElementById('quickNamaInput');
+        const btnPortalPlayer = document.getElementById('btnPortalPlayer');
+
+        const savedName = localStorage.getItem('kahoot_playerName');
+        if (savedName) quickNamaInput.value = savedName;
+        if (localStorage.getItem('kahoot_playerJoined') === '1' && savedName) {
+            document.getElementById('portalResumeNama').textContent = savedName;
+            document.getElementById('portalResumeBanner').classList.remove('layar_sembunyi');
+        }
+
+        btnPortalPlayer.addEventListener('click', () => {
+            const val = (quickNamaInput.value || '').trim();
+            if (val) localStorage.setItem('kahoot_playerName', val);
+        });
+
+        quickNamaInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const val = (quickNamaInput.value || '').trim();
+                if (val) localStorage.setItem('kahoot_playerName', val);
+                window.location.href = '/player.html';
+            }
+        });
+
+        socket.on('update-question-list', (questions) => {
+            document.getElementById('portalStatSoal').textContent = `📝 ${(questions || []).length} Soal Tersedia`;
+        });
+        socket.on('update-players', (players) => {
+            const count = Object.keys(players || {}).length;
+            document.getElementById('portalStatPemain').textContent = `👥 ${count} Pemain Online`;
+        });
+    </script>
+</body>
+</html>
