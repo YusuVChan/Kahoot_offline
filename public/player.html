@@ -197,7 +197,7 @@
 
     <script>
         const socket = io();
-        let sudahMenjawab = false, jawabanSaya = null;
+        let sudahMenjawab = false, jawabanSaya = null, isPlayerJoined = false, sudahTampilHasilRonde = false;
         const pLogin = document.getElementById('panelLogin'), pTunggu = document.getElementById('panelTunggu'), pGame = document.getElementById('panelGame'), pHasil = document.getElementById('panelHasil'), pApresiasi = document.getElementById('panelApresiasi');
         const statusPlayer = document.getElementById('statusTindakanPlayer');
 
@@ -219,21 +219,12 @@
             }
         });
 
-        socket.on('join-success', () => { pLogin.classList.replace('layar_tampil','layar_sembunyi'); pTunggu.classList.replace('layar_sembunyi','layar_tampil'); document.getElementById('teksTunggu').innerText = "Kamu sudah masuk!"; });
-        socket.on('join-rejected', (pesan) => { alert(pesan); });
-
-        // EVENT BARU JIKA RECONNECT NAMUN SUDAH MENJAWAB SOAL INI SEBELUMNYA
-        socket.on('reconnect-locked', () => {
-            document.body.style.backgroundColor = "#2F004F"; 
-            pTunggu.classList.replace('layar_tampil','layar_sembunyi'); 
-            pApresiasi.classList.replace('layar_tampil','layar_sembunyi');
-            pGame.classList.replace('layar_tampil','layar_sembunyi');
-            pHasil.classList.replace('layar_sembunyi','layar_tampil');
-            document.getElementById('wadahPesanHasil').innerHTML = "<h2 style='color:#333;'>Pilihan Terkunci! 🔒</h2><p style='color:#666;'>Kamu sudah menjawab soal ini. Tunggu soal berikutnya...</p>";
-        });
+        socket.on('join-success', () => { isPlayerJoined = true; pLogin.classList.replace('layar_tampil','layar_sembunyi'); pTunggu.classList.replace('layar_sembunyi','layar_tampil'); document.getElementById('teksTunggu').innerText = "Kamu sudah masuk!"; });
+        socket.on('join-rejected', (pesan) => { isPlayerJoined = false; alert(pesan); });
 
         socket.on('phase-reading', () => {
-            sudahMenjawab = false; jawabanSaya = null;
+            if (!isPlayerJoined) return;
+            sudahMenjawab = false; jawabanSaya = null; sudahTampilHasilRonde = false;
             document.body.style.backgroundColor = "#2F004F"; 
             pTunggu.classList.replace('layar_tampil','layar_sembunyi'); pHasil.classList.replace('layar_tampil','layar_sembunyi'); pApresiasi.classList.replace('layar_tampil','layar_sembunyi');
             pGame.classList.replace('layar_sembunyi','layar_tampil');
@@ -241,31 +232,20 @@
             statusPlayer.innerText = "⏳ WAKTU BACA SOAL...";
         });
 
-        socket.on('phase-answering', () => { setTombolAktif(true); statusPlayer.innerText = "⚡ CEPAT PILIH!"; });
+        socket.on('phase-answering', () => { if (!isPlayerJoined) return; setTombolAktif(true); statusPlayer.innerText = "⚡ CEPAT PILIH!"; });
 
         window.kirimJawaban = (warna) => {
-            if(sudahMenjawab) return;
+            if(!isPlayerJoined || sudahMenjawab) return;
             sudahMenjawab = true; jawabanSaya = warna;
+            setTombolAktif(false);
+            hentikanTimerJawabPlayer();
+            clearInterval(readingBarTimer);
+            sessionStorage.setItem('kahoot_lastAnswer', warna);
             socket.emit('submit-answer', warna);
-            pGame.classList.replace('layar_tampil','layar_sembunyi'); pHasil.classList.replace('layar_sembunyi','layar_tampil');
-            document.getElementById('wadahPesanHasil').innerHTML = "<h2 style='color:#333;'>Pilihan Terkunci! 🔒</h2><p style='color:#666;'>Menunggu pemain lain...</p>";
         };
 
-        socket.on('time-up', (data) => {
-            pGame.classList.replace('layar_tampil','layar_sembunyi'); pHasil.classList.replace('layar_sembunyi','layar_tampil');
-            document.body.style.color = "white";
-            
-            const myData = data.leaderboard.find(p => p.id === myPlayerId);
-            const myRank = myData ? myData.rank : '-', myScore = myData ? myData.score : 0;
-            let pesan = "";
-            if (jawabanSaya === data.correctAnswer) { document.body.style.backgroundColor = "#6BD425"; pesan = "<h1 style='color:#1e7e34;'>BENAR! 🎉</h1>"; } 
-            else if (jawabanSaya === null) { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:#c82333;'>WAKTU HABIS! ⏱️</h1>"; } 
-            else { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:#c82333;'>SALAH! ❌</h1>"; }
-            pesan += `<div style="background:#f4f4f4; padding:15px; border-radius:8px; margin-top:15px; color:#222;"><h2>Posisi #${myRank} 🏆</h2><p>Skor: ${myScore}</p></div>`;
-            document.getElementById('wadahPesanHasil').innerHTML = pesan;
-        });
-
         socket.on('quiz-finished', (finalLeaderboard) => {
+            if (!isPlayerJoined) return;
             document.body.style.backgroundColor = "#2F004F";
             pGame.classList.replace('layar_tampil','layar_sembunyi'); 
             pHasil.classList.replace('layar_tampil','layar_sembunyi');
@@ -291,6 +271,7 @@
         });
 
         socket.on('game-reset', () => {
+            if (!isPlayerJoined) return;
             document.body.style.backgroundColor = "#2F004F"; 
             if (pLogin.classList.contains('layar_sembunyi')) {
                 pGame.classList.replace('layar_tampil','layar_sembunyi'); pHasil.classList.replace('layar_tampil','layar_sembunyi'); pApresiasi.classList.replace('layar_tampil','layar_sembunyi');
@@ -330,12 +311,11 @@
             }, 1000);
         }
 
-        socket.on('phase-reading', () => { hentikanTimerJawabPlayer(); });
-        socket.on('phase-answering', (d) => { mulaiTimerJawabPlayer(d && d.time); });
+        socket.on('phase-reading', () => { if (!isPlayerJoined) return; hentikanTimerJawabPlayer(); });
+        socket.on('phase-answering', (d) => { if (!isPlayerJoined) return; mulaiTimerJawabPlayer(d && d.time); });
         socket.on('time-up', () => { hentikanTimerJawabPlayer(); });
         socket.on('quiz-finished', () => { hentikanTimerJawabPlayer(); });
         socket.on('game-reset', () => { hentikanTimerJawabPlayer(); });
-        socket.on('reconnect-locked', () => { hentikanTimerJawabPlayer(); });
         ['btnMerah', 'btnBiru', 'btnKuning', 'btnHijau'].forEach(id => {
             const btn = document.getElementById(id);
             if (btn) btn.addEventListener('click', hentikanTimerJawabPlayer);
@@ -367,25 +347,6 @@
             setPanelPlayer(pHasil, false);
             setPanelPlayer(pApresiasi, false);
             setPanelPlayer(pLogin, true);
-        });
-
-        socket.on('player-restore-result', (data) => {
-            jawabanSaya = data.myAnswer;
-            setPanelPlayer(pLogin, false);
-            setPanelPlayer(pTunggu, false);
-            setPanelPlayer(pGame, false);
-            setPanelPlayer(pApresiasi, false);
-            setPanelPlayer(pHasil, true);
-            document.body.style.color = "white";
-
-            const myData = (data.leaderboard || []).find(p => p.id === myPlayerId);
-            const myRank = myData ? myData.rank : '-', myScore = myData ? myData.score : 0;
-            let pesan = "";
-            if (jawabanSaya === data.correctAnswer) { document.body.style.backgroundColor = "#6BD425"; pesan = "<h1 style='color:#1e7e34;'>BENAR! 🎉</h1>"; }
-            else if (jawabanSaya === null) { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:#c82333;'>WAKTU HABIS! ⏱️</h1>"; }
-            else { document.body.style.backgroundColor = "#FF3A20"; pesan = "<h1 style='color:#c82333;'>SALAH! ❌</h1>"; }
-            pesan += `<div style="background:#f4f4f4; padding:15px; border-radius:8px; margin-top:15px; color:#222;"><h2>Posisi #${myRank} 🏆</h2><p>Skor: ${myScore}</p></div>`;
-            document.getElementById('wadahPesanHasil').innerHTML = pesan;
         });
 
         // === PERTAHANKAN SESI OTOMATIS SAAT REFRESH & RECONNECT ===
@@ -498,7 +459,9 @@
             inputNamaEl.focus();
         });
 
-        function keluarRoomPlayer() {
+        function resetLocalSessionState() {
+            isPlayerJoined = false;
+            sudahTampilHasilRonde = false;
             localStorage.removeItem('kahoot_playerJoined');
             sessionStorage.removeItem('kahoot_lastAnswer');
             sessionStorage.removeItem('kahoot_streak');
@@ -511,6 +474,10 @@
             clearInterval(readingBarTimer);
             document.body.style.backgroundColor = '#2F004F';
             document.body.style.color = '';
+        }
+
+        function keluarRoomPlayer() {
+            resetLocalSessionState();
             socket.emit('leave-game', myPlayerId);
             setPanelPlayer(pTunggu, false);
             setPanelPlayer(pGame, false);
@@ -535,9 +502,7 @@
         });
 
         socket.on('kicked', (pesan) => {
-            localStorage.removeItem('kahoot_playerJoined');
-            hentikanTimerJawabPlayer();
-            document.body.style.backgroundColor = '#2F004F';
+            resetLocalSessionState();
             setPanelPlayer(pTunggu, false);
             setPanelPlayer(pGame, false);
             setPanelPlayer(pHasil, false);
@@ -593,6 +558,7 @@
         });
 
         socket.on('phase-reading', (d) => {
+            if (!isPlayerJoined) return;
             sessionStorage.removeItem('kahoot_lastAnswer');
             setPanelPlayer(pLogin, false);
             setPanelPlayer(pTunggu, false);
@@ -609,33 +575,8 @@
             }
         });
 
-        socket.on('reconnect-locked', (data) => {
-            const restoredAns = (data && data.myAnswer) || sessionStorage.getItem('kahoot_lastAnswer') || null;
-            if (restoredAns) {
-                sudahMenjawab = true;
-                jawabanSaya = restoredAns;
-                sessionStorage.setItem('kahoot_lastAnswer', restoredAns);
-            }
-            if (data && data.questionNumber) {
-                document.getElementById('hudSoalPlayer').textContent = `Soal ${data.questionNumber} / ${data.totalQuestions}`;
-            }
-            setPanelPlayer(pLogin, false);
-            setPanelPlayer(pTunggu, false);
-            setPanelPlayer(pGame, false);
-            setPanelPlayer(pApresiasi, false);
-            setPanelPlayer(pHasil, true);
-            const info = warnaBadgeMap[jawabanSaya];
-            if (info) {
-                const wadah = document.getElementById('wadahPesanHasil');
-                const badge = document.createElement('div');
-                badge.className = 'pilihan_terkunci_badge anim_pop';
-                badge.style.backgroundColor = info.bg;
-                badge.textContent = `Pilihanmu: ${info.label}`;
-                wadah.appendChild(badge);
-            }
-        });
-
         socket.on('phase-answering', (d) => {
+            if (!isPlayerJoined) return;
             if (d && typeof d.time === 'number') {
                 startProgressBar(d.time, false);
             }
@@ -659,51 +600,50 @@
             Hijau: { label: '■ Hijau', bg: '#6BD425' }
         };
 
-        ['btnMerah', 'btnBiru', 'btnKuning', 'btnHijau'].forEach(id => {
-            const btn = document.getElementById(id);
-            if (btn) {
-                btn.addEventListener('click', () => {
-                    if (jawabanSaya) sessionStorage.setItem('kahoot_lastAnswer', jawabanSaya);
-                    playPlayerSfx('lock');
-                    clearInterval(readingBarTimer);
-                    const info = warnaBadgeMap[jawabanSaya];
-                    if (info) {
-                        const wadah = document.getElementById('wadahPesanHasil');
-                        const badge = document.createElement('div');
-                        badge.className = 'pilihan_terkunci_badge anim_pop';
-                        badge.style.backgroundColor = info.bg;
-                        badge.textContent = `Pilihanmu: ${info.label}`;
-                        wadah.appendChild(badge);
-                    }
-                });
+        function renderEnhancedRoundResult(data, opts = {}) {
+            if (!isPlayerJoined) return;
+            const { fromImmediateAnswer = false, fromRestore = false } = opts;
+            if (data && data.myAnswer !== undefined) {
+                jawabanSaya = data.myAnswer;
             }
-        });
-
-        function renderEnhancedRoundResult(data) {
             clearInterval(readingBarTimer);
+            hentikanTimerJawabPlayer();
             setPanelPlayer(pLogin, false);
             setPanelPlayer(pTunggu, false);
             setPanelPlayer(pGame, false);
             setPanelPlayer(pApresiasi, false);
             setPanelPlayer(pHasil, true);
+            document.body.style.color = "white";
 
             const myData = (data.leaderboard || []).find(p => p.id === myPlayerId);
-            const myRank = myData ? myData.rank : '-', myScore = myData ? myData.score : 0;
-            const gained = (data.roundPoints && typeof data.roundPoints[myPlayerId] === 'number')
-                ? data.roundPoints[myPlayerId]
-                : Math.max(0, myScore - lastKnownScore);
+            const myRank = myData ? myData.rank : '-';
+            const myScore = typeof data.totalScore === 'number'
+                ? data.totalScore
+                : (myData ? myData.score : 0);
+            const gained = typeof data.pointsEarned === 'number'
+                ? data.pointsEarned
+                : ((data.roundPoints && typeof data.roundPoints[myPlayerId] === 'number')
+                    ? data.roundPoints[myPlayerId]
+                    : Math.max(0, myScore - lastKnownScore));
+
             lastKnownScore = myScore;
             sessionStorage.setItem('kahoot_score', String(lastKnownScore));
+            const hudSkor = document.getElementById('hudSkorPlayer');
+            if (hudSkor) hudSkor.textContent = `👤 ${myCurrentName} • 🏆 ${lastKnownScore} Pts`;
 
-            const isCorrect = jawabanSaya === data.correctAnswer;
-            if (isCorrect) {
-                currentStreak++;
-                playPlayerSfx('correct');
-            } else {
-                currentStreak = 0;
-                playPlayerSfx('wrong');
+            const isCorrect = Boolean(jawabanSaya && data.correctAnswer && jawabanSaya === data.correctAnswer);
+            document.body.style.backgroundColor = isCorrect ? '#6BD425' : '#FF3A20';
+
+            if (!fromRestore) {
+                if (isCorrect) {
+                    currentStreak++;
+                    playPlayerSfx('correct');
+                } else {
+                    currentStreak = 0;
+                    playPlayerSfx('wrong');
+                }
+                sessionStorage.setItem('kahoot_streak', String(currentStreak));
             }
-            sessionStorage.setItem('kahoot_streak', String(currentStreak));
 
             const wadah = document.getElementById('wadahPesanHasil');
             wadah.innerHTML = '';
@@ -744,22 +684,67 @@
                 wadah.appendChild(ansInfo);
             }
 
+            if (jawabanSaya && warnaBadgeMap[jawabanSaya]) {
+                const badge = document.createElement('div');
+                badge.className = 'pilihan_terkunci_badge anim_pop';
+                badge.style.backgroundColor = warnaBadgeMap[jawabanSaya].bg;
+                badge.textContent = `Pilihanmu: ${warnaBadgeMap[jawabanSaya].label}`;
+                wadah.appendChild(badge);
+            }
+
             const box = document.createElement('div');
             box.style.cssText = 'background:#f4f4f4; padding:15px; border-radius:10px; margin-top:15px; color:#222;';
             const rankH2 = document.createElement('h2');
+            rankH2.id = 'hasilRankText';
             rankH2.textContent = `Posisi #${myRank} 🏆`;
             const scoreP = document.createElement('p');
+            scoreP.id = 'hasilSkorText';
             scoreP.style.fontWeight = '700';
             scoreP.textContent = `Total Skor: ${myScore} Pts`;
             box.appendChild(rankH2);
             box.appendChild(scoreP);
             wadah.appendChild(box);
+
+            const statusNext = document.createElement('p');
+            statusNext.id = 'statusMenungguSoalBerikutnya';
+            statusNext.style.cssText = 'color:#666; font-size:0.9rem; font-weight:600; margin-top:12px;';
+            statusNext.textContent = (fromImmediateAnswer || data.isRoundActive)
+                ? 'Ronde masih berjalan. Menunggu soal berikutnya...'
+                : 'Menunggu Host lanjut ke soal berikutnya...';
+            wadah.appendChild(statusNext);
+
+            sudahTampilHasilRonde = true;
         }
 
-        socket.on('time-up', renderEnhancedRoundResult);
-        socket.on('player-restore-result', renderEnhancedRoundResult);
+        socket.on('answer-result', (data) => {
+            renderEnhancedRoundResult(data, { fromImmediateAnswer: true });
+        });
+
+        socket.on('time-up', (data) => {
+            if (!isPlayerJoined) return;
+            if (sudahTampilHasilRonde) {
+                const myData = (data && data.leaderboard || []).find(p => p.id === myPlayerId);
+                const rankEl = document.getElementById('hasilRankText');
+                const scoreEl = document.getElementById('hasilSkorText');
+                const statusEl = document.getElementById('statusMenungguSoalBerikutnya');
+                if (myData) {
+                    if (rankEl) rankEl.textContent = `Posisi #${myData.rank} 🏆`;
+                    if (scoreEl) scoreEl.textContent = `Total Skor: ${myData.score} Pts`;
+                    lastKnownScore = myData.score;
+                    sessionStorage.setItem('kahoot_score', String(lastKnownScore));
+                }
+                if (statusEl) statusEl.textContent = 'Menunggu Host lanjut ke soal berikutnya...';
+                return;
+            }
+            renderEnhancedRoundResult(data);
+        });
+
+        socket.on('player-restore-result', (data) => {
+            renderEnhancedRoundResult(data, { fromRestore: true });
+        });
 
         socket.on('quiz-finished', () => {
+            if (!isPlayerJoined) return;
             clearInterval(readingBarTimer);
             setPanelPlayer(pLogin, false);
             setPanelPlayer(pTunggu, false);
@@ -789,6 +774,7 @@
         });
 
         socket.on('game-reset', () => {
+            if (!isPlayerJoined) return;
             clearInterval(readingBarTimer);
             currentStreak = 0;
             lastKnownScore = 0;

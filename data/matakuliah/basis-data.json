@@ -1,5 +1,5 @@
 {
-    "matakuliah": "Umum",
+    "matakuliah": "Basis Data",
     "questions": [
         {
             "id": "q1",
@@ -16,7 +16,7 @@
             "correctAnswer": "Merah",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q2",
@@ -33,7 +33,7 @@
             "correctAnswer": "Biru",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q3",
@@ -50,7 +50,7 @@
             "correctAnswer": "Kuning",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q4",
@@ -67,7 +67,7 @@
             "correctAnswer": "Hijau",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q5",
@@ -84,7 +84,7 @@
             "correctAnswer": "Merah",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q6",
@@ -101,7 +101,7 @@
             "correctAnswer": "Biru",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q7",
@@ -118,7 +118,7 @@
             "correctAnswer": "Kuning",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q8",
@@ -135,7 +135,7 @@
             "correctAnswer": "Hijau",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q9",
@@ -152,7 +152,7 @@
             "correctAnswer": "Merah",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q10",
@@ -169,7 +169,7 @@
             "correctAnswer": "Biru",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q11",
@@ -186,7 +186,7 @@
             "correctAnswer": "Kuning",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q12",
@@ -203,7 +203,7 @@
             "correctAnswer": "Hijau",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q13",
@@ -220,7 +220,7 @@
             "correctAnswer": "Merah",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q14",
@@ -237,7 +237,7 @@
             "correctAnswer": "Biru",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q15",
@@ -254,7 +254,7 @@
             "correctAnswer": "Kuning",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q16",
@@ -271,7 +271,7 @@
             "correctAnswer": "Hijau",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q17",
@@ -288,7 +288,7 @@
             "correctAnswer": "Merah",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q18",
@@ -305,7 +305,7 @@
             "correctAnswer": "Biru",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q19",
@@ -322,7 +322,7 @@
             "correctAnswer": "Kuning",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         },
         {
             "id": "q20",
@@ -339,7 +339,7 @@
             "correctAnswer": "Hijau",
             "readTime": 10,
             "answerTime": 90,
-            "matakuliah": "Umum"
+            "matakuliah": "Basis Data"
         }
     ]
 }

@@ -33,7 +33,13 @@ app.get('/api/server-info', (req, res) => {
     res.json({ port: PORT, urls: getLocalUrls() });
 });
 
-app.use(express.static('public'));
+app.use(express.static('public', {
+    setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-store');
+        }
+    }
+}));
 
 const DB_FILE = path.join(__dirname, 'data', 'questions.json');
 const MATAKULIAH_DIR = path.join(__dirname, 'data', 'matakuliah');
@@ -408,11 +414,15 @@ io.on('connection', (socket) => {
                 const currentQ = getCurrentQuestion();
                 const sessionTotal = activeSessionQuestions.length > 0 ? activeSessionQuestions.length : questions.length;
                 if (answersThisRound.has(playerId)) {
-                    socket.emit('reconnect-locked', {
+                    socket.emit('player-restore-result', {
+                        correctAnswer: currentQ ? currentQ.correctAnswer : null,
+                        leaderboard: getLeaderboard(),
+                        answerCounts: getAnswerCounts(),
+                        roundPoints: { ...roundPointsThisRound },
                         myAnswer: answersMapThisRound[playerId] || null,
                         questionNumber: currentQuestionIndex + 1,
                         totalQuestions: sessionTotal,
-                        matakuliah: currentQ ? currentQ.matakuliah : activeMatakuliah
+                        isRoundActive: true
                     });
                 } else if (currentQ) {
                     let timeTakenMs = Date.now() - questionStartTime;
@@ -525,6 +535,16 @@ io.on('connection', (socket) => {
             }
             player.score += pointsEarned;
             roundPointsThisRound[playerId] = pointsEarned;
+
+            socket.emit('answer-result', {
+                myAnswer: answer,
+                correctAnswer: currentQ.correctAnswer,
+                pointsEarned: pointsEarned,
+                totalScore: player.score,
+                leaderboard: getLeaderboard(),
+                roundPoints: { ...roundPointsThisRound },
+                questionNumber: currentQuestionIndex + 1
+            });
             
             io.emit('receive-answer', { playerId: playerId, name: player.name, answer: answer, points: pointsEarned });
             io.emit('update-players', players);
@@ -556,21 +576,43 @@ io.on('connection', (socket) => {
         socket.emit('podium-data', lastFinalLeaderboard || getLeaderboard());
     });
 
-    socket.on('kick-player', (playerId) => {
-        if (players[playerId]) {
-            delete players[playerId];
-            answersThisRound.delete(playerId);
-            delete answersMapThisRound[playerId];
-            delete roundPointsThisRound[playerId];
-            for (const [sid, pid] of Object.entries(socketMap)) {
-                if (pid === playerId) {
+    function removePlayerFromSession(playerId, { kicked = false } = {}) {
+        if (!playerId || !players[playerId]) return false;
+        delete players[playerId];
+        answersThisRound.delete(playerId);
+        delete answersMapThisRound[playerId];
+        delete roundPointsThisRound[playerId];
+
+        for (const [sid, pid] of Object.entries(socketMap)) {
+            if (pid === playerId) {
+                if (kicked) {
                     io.to(sid).emit('kicked', 'Kamu dikeluarkan oleh Host dari room.');
-                    delete socketMap[sid];
                 }
+                delete socketMap[sid];
             }
-            io.emit('update-players', players);
-            emitAnswerProgress();
         }
+
+        if (lastTimeUpPayload !== null) {
+            lastTimeUpPayload.leaderboard = getLeaderboard();
+            lastTimeUpPayload.answerCounts = getAnswerCounts();
+            lastTimeUpPayload.roundPoints = { ...roundPointsThisRound };
+        }
+        if (lastFinalLeaderboard !== null) {
+            lastFinalLeaderboard = getLeaderboard();
+            io.emit('podium-data', lastFinalLeaderboard);
+        }
+
+        io.emit('update-players', players);
+        emitAnswerProgress();
+
+        if (currentPhase === 'answering' && answersThisRound.size >= Object.keys(players).length) {
+            triggerTimeUp();
+        }
+        return true;
+    }
+
+    socket.on('kick-player', (playerId) => {
+        removePlayerFromSession(playerId, { kicked: true });
     });
 
     socket.on('get-host-state', () => {
@@ -615,15 +657,7 @@ io.on('connection', (socket) => {
 
     socket.on('leave-game', (playerId) => {
         const pid = playerId || socketMap[socket.id];
-        if (pid && players[pid]) {
-            delete players[pid];
-            answersThisRound.delete(pid);
-            delete answersMapThisRound[pid];
-            delete roundPointsThisRound[pid];
-            delete socketMap[socket.id];
-            io.emit('update-players', players);
-            emitAnswerProgress();
-        }
+        removePlayerFromSession(pid, { kicked: false });
     });
 
     socket.on('disconnect', () => { delete socketMap[socket.id]; });

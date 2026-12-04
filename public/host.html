@@ -75,10 +75,18 @@
             border-radius: 12px;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
         }
+        #panelGame #listPemain .item_soal { gap: 8px; }
+        #panelGame #listPemain .item_soal > span:first-child { min-width: 0; overflow-wrap: anywhere; }
         #panelGame #listPemain .item_soal:nth-child(1) { border-left: 5px solid #FFD700; background-color: #fffdf2; }
         #panelGame #listPemain .item_soal:nth-child(2) { border-left: 5px solid #C0C0C0; }
         #panelGame #listPemain .item_soal:nth-child(3) { border-left: 5px solid #CD7F32; }
-        #panelGame #listPemain .item_soal > span:last-child { font-weight: 700; }
+        #panelGame #listPemain .skor_aksi_pemain {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        #panelGame #listPemain .skor_pemain_live { font-weight: 700; color: #2F004F; }
 
         /* === PENINGKATAN LANJUTAN HOST === */
         .admin_topbar {
@@ -239,6 +247,55 @@
             font-size: 0.85rem;
         }
         .btn_kick_pemain:hover { background: #dc3545; }
+        .btn_kick_game {
+            background: #fde8e8;
+            color: #b91c1c;
+            border: 1px solid #f5c2c7;
+            width: 24px;
+            height: 24px;
+        }
+        .btn_kick_game:hover {
+            background: #dc3545;
+            color: #ffffff;
+            border-color: #dc3545;
+        }
+        .modal_konfirmasi_kick {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 4, 24, 0.72);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9998;
+        }
+        .modal_konfirmasi_box {
+            background: #ffffff;
+            color: #222222;
+            border-radius: 14px;
+            padding: 20px 22px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+        .modal_konfirmasi_box h3 {
+            margin-bottom: 8px;
+            color: #2F004F;
+            font-size: 1.15rem;
+        }
+        .modal_konfirmasi_box p {
+            color: #555555;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+        .modal_konfirmasi_aksi {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
         .host_game_topbar {
             display: flex;
             align-items: center;
@@ -594,6 +651,16 @@
 
     <div id="modalZoomGambar" class="modal_zoom layar_sembunyi" title="Klik di mana saja untuk menutup">
         <img id="modalZoomImg" src="" alt="Preview Diperbesar">
+    </div>
+    <div id="modalKickPemain" class="modal_konfirmasi_kick layar_sembunyi" role="dialog" aria-modal="true" aria-labelledby="judulModalKick">
+        <div class="modal_konfirmasi_box">
+            <h3 id="judulModalKick">Keluarkan Pemain?</h3>
+            <p id="pesanModalKick"></p>
+            <div class="modal_konfirmasi_aksi">
+                <button type="button" id="btnBatalKick" class="tombol" style="background: #e9ecef; color: #333;">Batal</button>
+                <button type="button" id="btnKonfirmasiKick" class="tombol tombol_berhenti" style="font-size: 1rem;">Keluarkan</button>
+            </div>
+        </div>
     </div>
     <div id="toastHost" class="toast_notif"></div>
 
@@ -1117,8 +1184,45 @@
         btnLanjutSoal.addEventListener('click', () => { btnLanjutSoal.classList.add('layar_sembunyi'); socket.emit('next-question'); });
         btnSelesaiGame.addEventListener('click', () => { socket.emit('force-stop'); panelPodium.classList.add('layar_sembunyi'); panelAdmin.classList.remove('layar_sembunyi'); headerAdmin.classList.remove('layar_sembunyi'); });
 
+        const modalKickPemain = document.getElementById('modalKickPemain');
+        const pesanModalKick = document.getElementById('pesanModalKick');
+        const btnBatalKick = document.getElementById('btnBatalKick');
+        const btnKonfirmasiKick = document.getElementById('btnKonfirmasiKick');
+        let pendingKickPlayer = null;
+
+        function openKickModal(playerId, playerName, context) {
+            pendingKickPlayer = { id: playerId, name: playerName, context };
+            const lokasi = context === 'game' ? 'permainan yang sedang berlangsung' : 'lobby';
+            pesanModalKick.textContent = `Keluarkan "${playerName}" dari ${lokasi}?`;
+            modalKickPemain.classList.remove('layar_sembunyi');
+            btnKonfirmasiKick.focus();
+        }
+
+        function closeKickModal() {
+            pendingKickPlayer = null;
+            modalKickPemain.classList.add('layar_sembunyi');
+        }
+
+        btnBatalKick.addEventListener('click', closeKickModal);
+        modalKickPemain.addEventListener('click', (e) => {
+            if (e.target === modalKickPemain) closeKickModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && pendingKickPlayer) closeKickModal();
+        });
+        btnKonfirmasiKick.addEventListener('click', () => {
+            if (!pendingKickPlayer) return;
+            const target = pendingKickPlayer;
+            socket.emit('kick-player', target.id);
+            closeKickModal();
+            showToastHost(`"${target.name}" dikeluarkan dari ${target.context === 'game' ? 'permainan' : 'lobby'}.`);
+        });
+
         function renderPlayersUI(players) {
             lastPlayersObj = players || {};
+            if (pendingKickPlayer && !lastPlayersObj[pendingKickPlayer.id]) {
+                closeKickModal();
+            }
             listNamaPemain.innerHTML = '';
             const playerEntries = Object.entries(lastPlayersObj);
             jumlahPemain.innerText = `${playerEntries.length} Pemain Bergabung`;
@@ -1133,12 +1237,9 @@
                 kickBtn.type = 'button';
                 kickBtn.className = 'btn_kick_pemain';
                 kickBtn.title = 'Keluarkan pemain';
+                kickBtn.setAttribute('aria-label', `Keluarkan ${p.name}`);
                 kickBtn.textContent = '×';
-                kickBtn.onclick = () => {
-                    if (confirm(`Keluarkan "${p.name}" dari lobby?`)) {
-                        socket.emit('kick-player', pid);
-                    }
-                };
+                kickBtn.onclick = () => openKickModal(pid, p.name, 'lobby');
                 div.appendChild(nameSpan);
                 div.appendChild(kickBtn);
                 listNamaPemain.appendChild(div);
@@ -1166,7 +1267,19 @@
                     left.appendChild(chk);
                 }
                 const right = document.createElement('span');
-                right.textContent = `${p.score} Pts`;
+                right.className = 'skor_aksi_pemain';
+                const scoreSpan = document.createElement('span');
+                scoreSpan.className = 'skor_pemain_live';
+                scoreSpan.textContent = `${p.score} Pts`;
+                const kickBtn = document.createElement('button');
+                kickBtn.type = 'button';
+                kickBtn.className = 'btn_kick_pemain btn_kick_game';
+                kickBtn.title = 'Keluarkan pemain dari permainan';
+                kickBtn.setAttribute('aria-label', `Keluarkan ${p.name} dari permainan`);
+                kickBtn.textContent = '×';
+                kickBtn.onclick = () => openKickModal(p.id, p.name, 'game');
+                right.appendChild(scoreSpan);
+                right.appendChild(kickBtn);
                 li.appendChild(left);
                 li.appendChild(right);
                 listPemainLeaderboard.appendChild(li); 
