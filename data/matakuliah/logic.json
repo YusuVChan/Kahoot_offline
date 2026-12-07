@@ -2,7 +2,7 @@
     "matakuliah": "Logic",
     "questions": [
         {
-            "id": "hbrpoig8f",
+            "id": "1e52f8fc-7fbc-469e-bc13-b681b7467202",
             "matakuliah": "Logic",
             "text": "Perhatikan premis-premis majemuk berikut:\nPremis 1: Jika proyek selesai tepat waktu, maka tim mendapatkan bonus atau dipromosikan ke divisi utama.\nPremis 2: Tim tidak mendapatkan bonus dan tidak dipromosikan ke divisi utama.\nKesimpulan yang sah dari kedua premis di atas adalah...",
             "image": "",
@@ -19,7 +19,7 @@
             "answerTime": 60
         },
         {
-            "id": "1cbfno6b9",
+            "id": "ead57351-52ee-49d1-819e-6846409a8167",
             "matakuliah": "Logic",
             "text": "Diberikan tiga buah premis sebagai berikut:\nPremis 1: Jika harga bahan baku naik, maka biaya produksi meningkat.\nPremis 2: Jika biaya produksi meningkat, maka keuntungan perusahaan menurun.\nPremis 3: Keuntungan perusahaan tidak menurun.\nBerdasarkan hukum silogisme dan modus tollens, kesimpulan paling tepat adalah...",
             "image": "",
@@ -36,7 +36,7 @@
             "answerTime": 60
         },
         {
-            "id": "m80o2rak1",
+            "id": "108b389c-aef0-4469-97d9-9ef0773a0542",
             "matakuliah": "Logic",
             "text": "Diketahui pernyataan implikasi:\nPremis 1: Jika semua karyawan mematuhi protokol keamanan, maka tidak ada kebocoran data.\nPremis 2: Terjadi kebocoran data pada server perusahaan.\nManakah simpulan yang secara logika ekuivalen dan pasti benar?",
             "image": "",
@@ -53,7 +53,7 @@
             "answerTime": 60
         },
         {
-            "id": "vrjnvgfyg",
+            "id": "9b3e6014-52d3-4519-90d2-799335b0b19b",
             "matakuliah": "Logic",
             "text": "Perhatikan rangkaian argumen berikut:\nPremis 1: Jika sistem mengalami overload, maka server akan restart otomatis.\nPremis 2: Jika server restart otomatis, maka seluruh sesi pengguna terputus.\nPremis 3: Sistem mengalami overload dan jaringan dalam kondisi normal.\nSimpulan yang sah berdasarkan premis-premis tersebut adalah...",
             "image": "",
@@ -70,7 +70,7 @@
             "answerTime": 60
         },
         {
-            "id": "wwqc38hyf",
+            "id": "11f53987-36ba-4194-84a2-e571e44d87e0",
             "matakuliah": "Logic",
             "text": "Hasil penjumlahan dari bilangan biner 110110₂ dan bilangan oktal 35₈ jika dinyatakan dalam bentuk bilangan desimal adalah...",
             "image": "",
@@ -87,7 +87,7 @@
             "answerTime": 90
         },
         {
-            "id": "9sxmecosf",
+            "id": "b49ef8ab-a714-4ed3-9484-c7b35d3491fa",
             "matakuliah": "Logic",
             "text": "Diketahui sebuah bilangan heksadesimal 3B₁₆ dikurangi dengan bilangan biner 10111₂. Hasil pengurangan tersebut apabila dikonversi menjadi bilangan oktal adalah...",
             "image": "",
@@ -104,7 +104,7 @@
             "answerTime": 90
         },
         {
-            "id": "ogyr3xkxw",
+            "id": "c96e1753-ffc3-42dc-8568-d6f20ec635cf",
             "matakuliah": "Logic",
             "text": "Jika diketahui persamaan sistem bilangan X₁₆ + 24₈ = 62₁₀, maka nilai bilangan heksadesimal X yang memenuhi persamaan tersebut adalah...",
             "image": "",
@@ -121,7 +121,7 @@
             "answerTime": 90
         },
         {
-            "id": "nrek8pk3y",
+            "id": "6a4cf534-aa47-4634-8c49-9370956442da",
             "matakuliah": "Logic",
             "text": "Urutan bilangan berikut dari nilai yang terkecil hingga terbesar yang paling tepat adalah...",
             "image": "",
@@ -138,7 +138,7 @@
             "answerTime": 90
         },
         {
-            "id": "r9oudocuz",
+            "id": "f408f726-5e81-4f75-a8e6-13a564e0144a",
             "matakuliah": "Logic",
             "text": "Perhatikan diagram alir (flowchart) \"ALGORITMA PENENTUAN BEASISWA\" (Mulai -> Set Total = 0, i = 1 -> Perulangan i <= 3 -> Input Nilai -> Jika Nilai >= 80 maka Total = Total + Nilai, jika Tidak Total = Total + (Nilai - 10) -> i = i + 1 -> Setelah selesai cek Total >= 250 maka Status = Lolos, selain itu Gagal). Jika siswa memasukkan nilai berturut-turut: 85, 70, dan 95, berapakah nilai akhir variabel Total dan Status yang dicetak?",
             "image": "",
@@ -155,7 +155,7 @@
             "answerTime": 120
         },
         {
-            "id": "renun5z3j",
+            "id": "e43ccbb2-4fe0-4300-a822-a36c54040d34",
             "matakuliah": "Logic",
             "text": "Merujuk pada flowchart ALGORITMA PENENTUAN BEASISWA (3 kali input, syarat Total >= 250 untuk Lolos, penalti -10 jika input < 80), apabila input pertama adalah 80 dan input kedua adalah 75, berapakah nilai minimal yang harus dimasukkan pada input ketiga agar siswa tetap mendapatkan status \"Lolos\"?",
             "image": "",
@@ -172,7 +172,7 @@
             "answerTime": 120
         },
         {
-            "id": "qip98q1zx",
+            "id": "6f9400d2-3392-4854-98eb-c5fd9638e780",
             "matakuliah": "Logic",
             "text": "Dalam perancangan flowchart yang menggunakan struktur perulangan (looping) seperti pada ALGORITMA PENENTUAN BEASISWA, apa yang akan terjadi pada alur program apabila kotak proses i = i + 1 dihilangkan atau terlewat?",
             "image": "",
@@ -189,7 +189,7 @@
             "answerTime": 60
         },
         {
-            "id": "oi65fdhjk",
+            "id": "4c2d1127-66e2-4bcb-9e70-e494a2fd8c67",
             "matakuliah": "Logic",
             "text": "\"Setiap logam yang dipanaskan akan memuai. Tembaga, besi, dan aluminium adalah logam yang memuai saat dipanaskan. Namun, air pada suhu 0°C hingga 4°C justru menyusut saat dipanaskan (anomali air), sehingga tidak semua zat di alam memuai ketika suhunya dinaikkan.\" Berdasarkan struktur penalarannya, kalimat terakhir merupakan kesimpulan yang ditarik secara...",
             "image": "",
@@ -206,7 +206,7 @@
             "answerTime": 60
         },
         {
-            "id": "1eyy37q9a",
+            "id": "0a95a46e-ee9d-4e3d-bd12-4d3d49c5bffc",
             "matakuliah": "Logic",
             "text": "Perhatikan dua pernyataan berikut:\n(1) Seluruh mahasiswa teknik informatika yang lulus dengan predikat cumlaude menguasai algoritma dengan baik. Sebagian mahasiswa kelas A lulus dengan predikat cumlaude. Jadi, sebagian mahasiswa kelas A menguasai algoritma dengan baik.\n(2) Di kota X, tingkat kemacetan turun 30% setelah tarif parkir dinaikkan. Di kota Y, kebijakan yang sama juga menurunkan kemacetan. Maka, kenaikan tarif parkir efektif mengurangi kemacetan di kota besar.\nJenis penalaran pada pernyataan (1) dan (2) secara berurutan adalah...",
             "image": "",
@@ -223,7 +223,7 @@
             "answerTime": 60
         },
         {
-            "id": "h8rvhs1k3",
+            "id": "e17e33c0-17ee-4a5c-92cc-36a54d307a71",
             "matakuliah": "Logic",
             "text": "Manakah di antara argumen berikut yang mengalami kecacatan logika (logical fallacy) dalam penarikan kesimpulan deduktifnya?",
             "image": "",
@@ -240,7 +240,7 @@
             "answerTime": 60
         },
         {
-            "id": "aq6l6gt6m",
+            "id": "a11fc57c-b0c8-4d7c-961a-67022fff48e2",
             "matakuliah": "Logic",
             "text": "Perhatikan barisan bilangan dengan pola gabungan berikut:\n3, 4, 7, 8, 15, 16, 31, 32, X, Y\nTentukan nilai dari Y - X berdasarkan pola barisan tersebut.",
             "image": "",
@@ -257,7 +257,7 @@
             "answerTime": 90
         },
         {
-            "id": "jxk87au5b",
+            "id": "478a1702-0fee-4876-8238-77f649ed468b",
             "matakuliah": "Logic",
             "text": "Diberikan barisan bilangan bertingkat tiga: 1, 4, 10, 20, 35, 56, ... Berapakah selisih antara suku ke-9 (U₉) dan suku ke-7 (U₇) pada barisan tersebut?",
             "image": "",
@@ -274,7 +274,7 @@
             "answerTime": 90
         },
         {
-            "id": "hxtpdpff5",
+            "id": "071850a3-57e3-463b-903d-3f7417bcbe50",
             "matakuliah": "Logic",
             "text": "Seorang pedagang membeli 40 kg buah jeruk dengan harga total Rp600.000,00. Sebanyak 25 kg dijual dengan keuntungan 20% dari harga beli per kilogramnya, 10 kg dijual dengan harga impas (sama dengan harga beli), dan sisanya mengalami kerusakan sehingga terpaksa dijual rugi 40% dari harga beli. Berapakah persentase keuntungan bersih keseluruhan yang diperoleh pedagang tersebut?",
             "image": "",
@@ -291,7 +291,7 @@
             "answerTime": 120
         },
         {
-            "id": "e8ii49kq7",
+            "id": "3ec23cba-e88f-45b2-9bbd-5735a44d96d4",
             "matakuliah": "Logic",
             "text": "Tentukan nilai dari limit fungsi aljabar berikut:\nlim (x → -2)  (x³ + 8) / (x² - 4)",
             "image": "",
@@ -308,7 +308,7 @@
             "answerTime": 90
         },
         {
-            "id": "1n8mtzx27",
+            "id": "00b800a3-8704-47c0-a0c4-5e4c3900160e",
             "matakuliah": "Logic",
             "text": "Hitunglah nilai dari limit fungsi bentuk akar berikut ini:\nlim (x → 3)  (x - 3) / (√(2x + 3) - 3)",
             "image": "",
@@ -325,7 +325,7 @@
             "answerTime": 90
         },
         {
-            "id": "2hpoevb9o",
+            "id": "61a28e87-7a0b-44b9-83bc-1788405dd8f3",
             "matakuliah": "Logic",
             "text": "Diketahui nilai lim (x → 2)  (x² + ax - 10) / (x - 2) = 7. Berapakah nilai konstanta a yang memenuhi persamaan limit tersebut?",
             "image": "",

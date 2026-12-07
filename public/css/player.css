@@ -1,0 +1,261 @@
+.layar_tengah {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 20px;
+}
+
+.tengah_layar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.teks_emas {
+    color: var(--kuning);
+    font-weight: 800;
+    font-size: 4rem;
+    margin: 10px 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.kontainer_opsi_player {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    height: 40vh;
+    min-height: 270px;
+    margin: 0 auto;
+}
+
+.tombol_opsi_player {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    box-shadow: inset 0 -7px 0 rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.22);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.player_opsi_svg {
+    width: 48px;
+    height: 48px;
+    fill: #ffffff;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
+}
+
+.player_opsi_meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.24);
+    color: #ffffff;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.4px;
+}
+
+.tombol_opsi_player:hover:not(:disabled) {
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+}
+
+.tombol_opsi_player:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.tombol_opsi_player:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Mode Proyektor / Kontras Tinggi untuk Player */
+body.theme-projector .hud_pill {
+    background: #FFFFFF;
+    color: #111827;
+    border: 2px solid #111827;
+}
+
+body.theme-projector .tombol_opsi_player {
+    border: 3px solid #111827;
+    box-shadow: 0 5px 0 #111827;
+}
+
+body.theme-projector .tombol_opsi_player.warna_merah {
+    background-color: #C81E1E;
+    background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0 10px, transparent 10px 20px);
+}
+
+body.theme-projector .tombol_opsi_player.warna_biru {
+    background-color: #0052CC;
+    background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 0 10px, transparent 10px 20px);
+}
+
+body.theme-projector .tombol_opsi_player.warna_kuning {
+    background-color: #FBBF24;
+    background-image: radial-gradient(rgba(17, 24, 39, 0.14) 2px, transparent 2px);
+    background-size: 16px 16px;
+}
+
+body.theme-projector .tombol_opsi_player.warna_kuning .player_opsi_svg {
+    fill: #111827;
+    filter: none;
+}
+
+body.theme-projector .tombol_opsi_player.warna_hijau {
+    background-color: #047857;
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 8px, transparent 8px 18px);
+}
+
+body.theme-projector .player_opsi_meta {
+    background: #FFFFFF;
+    color: #111827;
+    border: 2px solid #111827;
+}
+
+body.theme-projector .tunggu_pulse,
+body.theme-projector #infoMatakuliahTunggu {
+    background: #F3F4F6 !important;
+    color: #111827 !important;
+    border: 2px solid #111827;
+}
+
+#timerJawabPlayer {
+    font-variant-numeric: tabular-nums;
+    border: 2px solid rgba(255, 58, 32, 0.22);
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+}
+
+.player_error_msg {
+    color: #dc3545;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.player_hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: 600px;
+    margin: 0 auto 12px auto;
+}
+
+.hud_pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+}
+
+.tunggu_meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.tunggu_pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f3ecfa;
+    color: var(--bg-primary);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.dot_pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #28a745;
+    animation: pulseDot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.45; }
+}
+
+.btn_ganti_nama {
+    background: transparent;
+    border: none;
+    color: #6c4ab6;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 4px;
+}
+
+.hasil_poin_plus {
+    display: inline-block;
+    background: #28a745;
+    color: white;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-top: 8px;
+}
+
+.hasil_streak {
+    display: inline-block;
+    background: #fff3cd;
+    color: #9a6700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-top: 8px;
+    margin-left: 6px;
+}
+
+.pilihan_terkunci_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: white;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+    .kontainer_opsi_player {
+        height: 44vh;
+        min-height: 240px;
+    }
+}

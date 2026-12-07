@@ -1,0 +1,563 @@
+#panelLobby {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: white;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.judul_lobby { font-family: var(--font-display); font-size: 3rem; margin-bottom: 0.5rem; }
+.instruksi_lobby { font-size: 1.5rem; margin-bottom: 2rem; opacity: 0.9; }
+
+.daftar_pemain_lobby {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+.nama_pemain {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    font-weight: bold;
+    font-size: 1.2rem;
+    animation: muncul 0.3s ease-out;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@keyframes muncul {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#headerAdmin.layar_sembunyi + main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#headerAdmin.layar_sembunyi + main > section {
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+#panelGame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+    align-items: center;
+    padding: 1rem 1.25rem;
+}
+
+#panelGame .panel_soal_host { min-width: 0; }
+#panelGame #teksStatusGame { font-size: 1rem; margin-bottom: 4px; }
+#panelGame .judul_pertanyaan { font-size: clamp(1.1rem, 1.7vw, 1.5rem); margin-bottom: 8px; }
+#panelGame .gambar_soal { max-height: clamp(110px, 26vh, 210px); max-width: 100%; object-fit: contain; margin: 6px auto; }
+#panelGame .teks_timer { font-size: 1.4rem; margin: 6px 0; }
+#panelGame .kontainer_opsi.layar_flex { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px auto 0 auto; }
+#panelGame .kotak_opsi { min-height: 68px; padding: 10px 12px; font-size: 1.1rem; }
+#panelGame .gambar_opsi { max-height: 75px; margin-top: 6px; }
+#panelGame .aksi_game_host { margin-top: 12px; text-align: center; }
+#panelGame .aksi_game_host .tombol { padding: 8px 18px; font-size: 1rem; }
+
+#panelGame .panel_skor_host {
+    background: #f8f9fa;
+    border: 1px solid #e2e6ea;
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 64px);
+}
+
+#panelGame .panel_skor_host h3 { font-size: 1.05rem; margin-bottom: 8px; text-align: center; color: var(--bg-primary); }
+#panelGame #listPemain { margin-top: 0; overflow-y: auto; flex: 1; }
+#panelGame #listPemain .item_soal { padding: 7px 10px; margin-bottom: 6px; font-size: 0.95rem; background-color: white; border: 1px solid #e9ecef; gap: 8px; }
+#panelGame #listPemain .item_soal > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+#panelGame #listPemain .item_soal:nth-child(1) { border-left: 5px solid #FFD700; background-color: #fffdf2; }
+#panelGame #listPemain .item_soal:nth-child(2) { border-left: 5px solid #C0C0C0; }
+#panelGame #listPemain .item_soal:nth-child(3) { border-left: 5px solid #CD7F32; }
+#panelGame #listPemain .skor_aksi_pemain { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+#panelGame #listPemain .skor_pemain_live { font-weight: 700; color: var(--bg-primary); }
+
+@media (max-width: 900px) {
+    #panelGame { grid-template-columns: 1fr; }
+    #panelGame .panel_skor_host { max-height: 300px; }
+}
+
+.admin_topbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #f6f3fb 0%, #eef4ff 100%);
+    border: 1px solid #e2dcf0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+}
+
+.admin_stats_group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.stat_chip {
+    background: white;
+    border: 1px solid #e4e7f0;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--bg-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.url_chip {
+    background: var(--bg-primary);
+    color: white;
+    border-radius: 10px;
+    padding: 6px 10px 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.btn_salin {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn_salin:hover { background: rgba(255, 255, 255, 0.34); }
+
+.edit_banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    color: #7c5800;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+.grup_opsi_merah { border-left: 5px solid var(--merah) !important; }
+.grup_opsi_biru { border-left: 5px solid var(--biru) !important; }
+.grup_opsi_kuning { border-left: 5px solid var(--kuning) !important; }
+.grup_opsi_hijau { border-left: 5px solid var(--hijau) !important; }
+
+.preview_img_form {
+    margin-top: 8px;
+    max-height: 110px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #dfe3eb;
+    background: white;
+    padding: 4px;
+}
+
+.daftar_header_bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+.daftar_header_bar h3 { margin-bottom: 0; }
+
+.input_cari_soal {
+    max-width: 300px;
+    margin-top: 0 !important;
+    padding: 8px 12px !important;
+    font-size: 0.92rem !important;
+}
+
+.soal_info_wrap { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.soal_thumb_mini {
+    width: 54px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e2e6ea;
+    background: #fff;
+    flex-shrink: 0;
+}
+.soal_meta_badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; font-size: 0.8rem; color: #666; }
+
+.lobby_join_box {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.lobby_join_url { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: #FFD700; letter-spacing: 0.3px; }
+
+.btn_kick_pemain {
+    background: rgba(0, 0, 0, 0.25);
+    color: white;
+    border: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+}
+.btn_kick_pemain:hover { background: #dc3545; }
+
+.btn_kick_game {
+    background: #fde8e8;
+    color: #b91c1c;
+    border: 1px solid #f5c2c7;
+    width: 24px;
+    height: 24px;
+}
+.btn_kick_game:hover { background: #dc3545; color: #ffffff; border-color: #dc3545; }
+
+.host_game_topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.phase_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    background: #f0e6fa;
+    color: var(--bg-primary);
+}
+.phase_pill.answering { background: #fff3cd; color: #9a6700; }
+.phase_pill.timeup { background: #fde8e8; color: #b91c1c; }
+
+.answered_counter_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    background: #e8f8ec;
+    color: #1e7e34;
+}
+
+.kotak_opsi { position: relative; transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease; }
+.kotak_opsi.opsi_benar {
+    box-shadow: 0 0 0 4px #ffffff, 0 0 24px rgba(107, 212, 37, 0.85) !important;
+    transform: scale(1.02);
+    z-index: 2;
+}
+.kotak_opsi.opsi_salah { opacity: 0.42; filter: saturate(0.65); }
+
+.badge_opsi_hasil {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.28);
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.badge_sudah_jawab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #28a745;
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-left: 6px;
+}
+
+#gambarSoalLive { cursor: zoom-in; background: white; padding: 6px; border: 1px solid #eef0f5; }
+
+.modal_zoom {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 4, 24, 0.86);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9998;
+    cursor: zoom-out;
+}
+.modal_zoom img {
+    max-width: 95vw;
+    max-height: 90vh;
+    border-radius: 12px;
+    background: white;
+    padding: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.btn_util_host {
+    background: #eef0f6;
+    color: var(--bg-primary);
+    border: 1px solid #dce1ee;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn_util_host:hover { background: #e1e5f2; }
+
+.mk_filter_bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 6px 0; }
+.mk_pill {
+    border: 1px solid #d5cee8;
+    background: #f6f3fc;
+    color: var(--bg-primary);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.mk_pill:hover { background: #eadff9; }
+.mk_pill.aktif {
+    background: var(--bg-primary);
+    color: #ffffff;
+    border-color: var(--bg-primary);
+    box-shadow: 0 4px 10px rgba(47, 0, 79, 0.22);
+}
+
+.mk_launch_bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    background: #f5f2fb;
+    border: 1px solid #e2daf2;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+.mk_launch_bar label { font-weight: 800; color: var(--bg-primary); }
+
+.mk_next_podium_card {
+    margin-top: 26px;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 16px;
+    padding: 16px 20px;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+.mk_next_podium_row { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; justify-content: center; align-items: center; }
+
+.mk_select_podium {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--bg-primary);
+    background: white;
+}
+
+.auth_error_text {
+    color: #dc3545;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+/* === MODE PROYEKTOR UNTUK HOST === */
+body.theme-projector .admin_topbar,
+body.theme-projector .mk_launch_bar {
+    background: #F8FAFC;
+    border: 2px solid #1F2937;
+}
+
+body.theme-projector .stat_chip {
+    border: 2px solid #1F2937;
+    color: #111827;
+}
+
+body.theme-projector .url_chip {
+    background: #111827;
+    color: #FFFFFF;
+}
+
+body.theme-projector .mk_pill {
+    background: #FFFFFF;
+    color: #111827;
+    border: 2px solid #374151;
+}
+
+body.theme-projector .mk_pill.aktif {
+    background: #111827;
+    color: #FFFFFF;
+    border-color: #111827;
+}
+
+body.theme-projector #panelLobby {
+    background: #FFFFFF;
+    color: #111827;
+    border: 3px solid #111827;
+    backdrop-filter: none;
+}
+
+body.theme-projector .lobby_join_box {
+    background: #F3F4F6;
+    border: 2px solid #111827;
+    color: #111827;
+}
+
+body.theme-projector .lobby_join_url {
+    color: #0052CC;
+}
+
+body.theme-projector #lobbyTotalSoal {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: 2px solid #111827 !important;
+}
+
+body.theme-projector .nama_pemain {
+    background: #F3F4F6;
+    color: #111827;
+    border: 2px solid #111827;
+    box-shadow: none;
+}
+
+body.theme-projector .btn_kick_pemain {
+    background: #E5E7EB;
+    color: #111827;
+    border: 1px solid #111827;
+}
+
+body.theme-projector .btn_kick_pemain:hover {
+    background: #C81E1E;
+    color: #FFFFFF;
+}
+
+body.theme-projector #btnKembaliAdmin,
+body.theme-projector #btnFullscreenLobby,
+body.theme-projector #btnSelesaiGame,
+body.theme-projector .btn_lobby_sekunder {
+    background-color: #F3F4F6 !important;
+    color: #111827 !important;
+    border: 2px solid #111827 !important;
+}
+
+body.theme-projector #panelGame .panel_skor_host {
+    background: #F8FAFC;
+    border: 2px solid #111827;
+}
+
+body.theme-projector #panelGame .panel_skor_host h3,
+body.theme-projector #panelGame #listPemain .skor_pemain_live {
+    color: #111827;
+}
+
+body.theme-projector .phase_pill {
+    background: #E5E7EB;
+    color: #111827;
+    border: 2px solid #111827;
+}
+
+body.theme-projector .phase_pill.answering {
+    background: #FEF3C7;
+    color: #92400E;
+    border-color: #92400E;
+}
+
+body.theme-projector .phase_pill.timeup {
+    background: #FEE2E2;
+    color: #991B1B;
+    border-color: #991B1B;
+}
+
+body.theme-projector .answered_counter_pill {
+    background: #DCFCE7;
+    color: #14532D;
+    border: 2px solid #14532D;
+}
+
+body.theme-projector .btn_util_host {
+    background: #FFFFFF;
+    color: #111827;
+    border: 2px solid #111827;
+}
+
+body.theme-projector .btn_util_host:hover {
+    background: #111827;
+    color: #FFFFFF;
+}
+
+body.theme-projector .mk_next_podium_card {
+    background: #FFFFFF;
+    color: #111827;
+    border: 2px solid #111827;
+}
+
+body.theme-projector .mk_select_podium {
+    color: #111827;
+    border: 2px solid #111827;
+}

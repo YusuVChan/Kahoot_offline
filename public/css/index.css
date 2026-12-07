@@ -1,0 +1,150 @@
+.portal_wrap {
+    min-height: calc(100vh - 88px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.portal_hero {
+    text-align: center;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.portal_hero h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+    margin-bottom: 0.6rem;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.portal_hero p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.portal_live_pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.portal_pill {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+}
+
+.portal_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.portal_card {
+    background: white;
+    border-radius: 18px;
+    padding: 1.8rem 1.5rem;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeSlideUp 0.35s ease-out;
+}
+
+.portal_card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.3);
+}
+
+.portal_card.utama {
+    border: 3px solid var(--hijau);
+}
+
+.portal_icon {
+    font-size: 2.8rem;
+    margin-bottom: 0.6rem;
+}
+
+.portal_card h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--bg-primary);
+    margin-bottom: 0.5rem;
+}
+
+.portal_card p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+}
+
+.portal_shapes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.shape_dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: white;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+}
+
+body.theme-projector .portal_hero {
+    color: #111827;
+}
+
+body.theme-projector .portal_hero h2 {
+    text-shadow: none;
+    color: #111827;
+}
+
+body.theme-projector .portal_hero p {
+    color: #374151;
+}
+
+body.theme-projector .portal_pill {
+    background: #FFFFFF;
+    color: #111827;
+    border: 2px solid #111827;
+}
+
+body.theme-projector .portal_card {
+    border: 2px solid #1F2937;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body.theme-projector .portal_card.utama {
+    border: 3px solid #047857;
+}
+
+body.theme-projector .portal_card h3 {
+    color: #111827;
+}
+
+body.theme-projector .portal_card p {
+    color: #374151;
+}

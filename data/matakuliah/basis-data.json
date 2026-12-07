@@ -2,7 +2,8 @@
     "matakuliah": "Basis Data",
     "questions": [
         {
-            "id": "q1",
+            "id": "22058ae8-197e-4fc6-a922-b9a2a342668d",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT COUNT(*) FROM obat; Apa hasil outputnya?",
             "image": "/images/q1.png",
             "optMerah": "6",
@@ -15,11 +16,11 @@
             "imgHijau": "",
             "correctAnswer": "Merah",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q2",
+            "id": "be3d96f1-aa04-470d-90f1-defb19d62e58",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT COUNT(stok_obat) FROM obat; Apa hasil outputnya?",
             "image": "/images/q2.png",
             "optMerah": "6",
@@ -32,11 +33,11 @@
             "imgHijau": "",
             "correctAnswer": "Biru",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q3",
+            "id": "cce84733-a8aa-4715-97d9-55564995a6d7",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT MAX(stok_obat) FROM obat; Apa hasil outputnya?",
             "image": "/images/q3.png",
             "optMerah": "70",
@@ -49,11 +50,11 @@
             "imgHijau": "",
             "correctAnswer": "Kuning",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q4",
+            "id": "47e80cf6-d722-4f15-8188-3a091def451e",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT MIN(harga_obat) FROM obat; Apa hasil outputnya?",
             "image": "/images/q4.png",
             "optMerah": "16500",
@@ -66,11 +67,11 @@
             "imgHijau": "",
             "correctAnswer": "Hijau",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q5",
+            "id": "ad6c3456-3cfc-4ef6-854c-2b6a548e65f1",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT SUM(subtotal) FROM detail_resep; Apa hasil outputnya?",
             "image": "/images/q5.png",
             "optMerah": "222500",
@@ -83,11 +84,11 @@
             "imgHijau": "",
             "correctAnswer": "Merah",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q6",
+            "id": "7f8d488d-37c6-4645-9474-f2c4dc828bc3",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT AVG(jumlah) FROM detail_resep; Apa hasil outputnya? (dibulatkan 2 desimal)",
             "image": "/images/q6.png",
             "optMerah": "1.00",
@@ -100,11 +101,11 @@
             "imgHijau": "",
             "correctAnswer": "Biru",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q7",
+            "id": "5212a08d-74e1-4bab-a2d4-564adac3d98f",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT COUNT(DISTINCT kota_pasien) FROM pasien; Apa hasil outputnya?",
             "image": "/images/q7.png",
             "optMerah": "5",
@@ -117,11 +118,11 @@
             "imgHijau": "",
             "correctAnswer": "Kuning",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q8",
+            "id": "ef8d0e4b-0e6b-448a-8a2c-2c7f3feb917a",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT * FROM pasien WHERE nama_pasien LIKE 'S%'; Berapa jumlah baris yang ditampilkan?",
             "image": "/images/q8.png",
             "optMerah": "1",
@@ -134,11 +135,11 @@
             "imgHijau": "",
             "correctAnswer": "Hijau",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q9",
+            "id": "e95d4cdc-032b-4602-9060-086f7562074f",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT nama_dokter FROM dokter WHERE nama_dokter NOT LIKE '%S%'; Data dokter apa yang ditampilkan?",
             "image": "/images/q9.png",
             "optMerah": "dr. Primania Rahma",
@@ -151,11 +152,11 @@
             "imgHijau": "",
             "correctAnswer": "Merah",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q10",
+            "id": "19fe882f-d3a1-4bba-98af-a0a7483ebc0f",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT * FROM obat WHERE harga_obat BETWEEN 10000 AND 20000; Berapa jumlah baris yang ditampilkan?",
             "image": "/images/q10.png",
             "optMerah": "3",
@@ -168,11 +169,11 @@
             "imgHijau": "",
             "correctAnswer": "Biru",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q11",
+            "id": "4218331a-5292-4526-bca2-13af08bb4a7b",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT nama_obat FROM obat WHERE nama_obat LIKE '_a%'; Nama obat apa saja yang ditampilkan?",
             "image": "/images/q11.png",
             "optMerah": "Paracetamol saja",
@@ -185,11 +186,11 @@
             "imgHijau": "",
             "correctAnswer": "Kuning",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q12",
+            "id": "9f9709c1-79c4-4be5-9d1b-3bb1e155a48e",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT SUM(jumlah) FROM detail_resep WHERE no_resep = 'RSP-140403'; Apa hasil outputnya?",
             "image": "/images/q12.png",
             "optMerah": "3",
@@ -202,11 +203,11 @@
             "imgHijau": "",
             "correctAnswer": "Hijau",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q13",
+            "id": "9ee08756-2001-4edd-ae9e-8cf713991920",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT no_resep, COUNT(*) AS jml FROM detail_resep GROUP BY no_resep HAVING COUNT(*) > 3; Apa hasil outputnya?",
             "image": "/images/q13.png",
             "optMerah": "RSP-140403 | 4",
@@ -219,11 +220,11 @@
             "imgHijau": "",
             "correctAnswer": "Merah",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q14",
+            "id": "ed8aa6f8-d6e7-459a-a981-271bcda7ece3",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT kota_pasien, COUNT(*) AS jumlah FROM pasien GROUP BY kota_pasien; Apa hasil outputnya?",
             "image": "/images/q14.png",
             "optMerah": "Banyumas 3, Purwokerto 2",
@@ -236,11 +237,11 @@
             "imgHijau": "",
             "correctAnswer": "Biru",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q15",
+            "id": "dccd58b1-c905-430d-9bb2-e341a02b3340",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT kode_obat, SUM(jumlah) AS total FROM detail_resep GROUP BY kode_obat HAVING SUM(jumlah) > 2; Kode obat apa yang ditampilkan?",
             "image": "/images/q15.png",
             "optMerah": "O-005",
@@ -253,11 +254,11 @@
             "imgHijau": "",
             "correctAnswer": "Kuning",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q16",
+            "id": "dec4539f-79eb-40ff-8fbe-06651e644352",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT COUNT(*) FROM obat WHERE stok_obat > 70; Apa hasil outputnya? (stok Somerol bernilai NULL)",
             "image": "/images/q16.png",
             "optMerah": "2",
@@ -270,11 +271,11 @@
             "imgHijau": "",
             "correctAnswer": "Hijau",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q17",
+            "id": "78330ad7-2368-4ad5-b4fe-2170e546ad4a",
+            "matakuliah": "Basis Data",
             "text": "Query: SELECT COUNT(*) AS jumlah_kapsul FROM obat WHERE satuan_obat = 'Kapsul'; Apa hasil outputnya?",
             "image": "/images/q17.png",
             "optMerah": "2",
@@ -287,11 +288,11 @@
             "imgHijau": "",
             "correctAnswer": "Merah",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q18",
+            "id": "903aae3c-80eb-4236-90cd-efd42b4eeb7c",
+            "matakuliah": "Basis Data",
             "text": "Setelah menjalankan: UPDATE obat SET stok_obat = 65 WHERE nama_obat = 'Cefadroxil'; lalu query: SELECT MIN(stok_obat) FROM obat; Apa hasil outputnya?",
             "image": "/images/q18.png",
             "optMerah": "68",
@@ -304,11 +305,11 @@
             "imgHijau": "",
             "correctAnswer": "Biru",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q19",
+            "id": "d228dc41-b729-4a1c-9cc3-da7ad9060602",
+            "matakuliah": "Basis Data",
             "text": "Setelah harga Somerol diubah menjadi 17000 dan Amoxilin menjadi 20000 (dengan UPDATE), query: SELECT SUM(harga_obat) FROM obat; menghasilkan?",
             "image": "/images/q19.png",
             "optMerah": "121500",
@@ -321,11 +322,11 @@
             "imgHijau": "",
             "correctAnswer": "Kuning",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         },
         {
-            "id": "q20",
+            "id": "2338e90a-1710-406c-92ac-3e36f467bc73",
+            "matakuliah": "Basis Data",
             "text": "Query: DELETE FROM pasien WHERE nama_pasien = 'Suratno'; Pasien P-001 (Suratno) masih dipakai pada tabel RESEP (RSP-140401). Apa yang terjadi saat query dijalankan?",
             "image": "/images/q20.png",
             "optMerah": "Data berhasil dihapus beserta resepnya otomatis",
@@ -338,8 +339,7 @@
             "imgHijau": "",
             "correctAnswer": "Hijau",
             "readTime": 10,
-            "answerTime": 90,
-            "matakuliah": "Basis Data"
+            "answerTime": 90
         }
     ]
 }

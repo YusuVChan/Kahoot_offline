@@ -4,273 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Podium Juara 1, 2, 3 - Kahoot Lokal</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/podium.css">
     <script src="/socket.io/socket.io.js"></script>
-    <style>
-        body {
-            background: radial-gradient(circle at top, #4b0082 0%, #2F004F 60%, #1a002d 100%);
-            color: white;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
-        .podium_page {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem 1rem 2.5rem 1rem;
-            max-width: 1100px;
-            width: 100%;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .podium_header_judul {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            color: #FFD700;
-            text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-            margin-bottom: 0.4rem;
-        }
-        .podium_subjudul {
-            font-size: 1.05rem;
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 2.5rem;
-        }
-        .panggung_podium {
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 20px;
-            width: 100%;
-            max-width: 820px;
-            min-height: 390px;
-            padding-top: 20px;
-        }
-        .kolom_juara {
-            flex: 1;
-            max-width: 250px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .kartu_pemain_podium {
-            background: rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(6px);
-            border: 2px solid rgba(255, 255, 255, 0.25);
-            border-radius: 14px;
-            padding: 14px 16px;
-            width: 100%;
-            margin-bottom: 14px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-            animation: munculKartu 0.6s ease-out both;
-        }
-        .juara-1 .kartu_pemain_podium {
-            border-color: #FFD700;
-            background: rgba(255, 215, 0, 0.18);
-            box-shadow: 0 0 24px rgba(255, 215, 0, 0.35);
-            animation-delay: 0.55s;
-        }
-        .juara-2 .kartu_pemain_podium {
-            border-color: #E0E0E0;
-            animation-delay: 0.3s;
-        }
-        .juara-3 .kartu_pemain_podium {
-            border-color: #CD7F32;
-            animation-delay: 0.1s;
-        }
-        .ikon_medali {
-            font-size: 2.6rem;
-            line-height: 1.1;
-            margin-bottom: 6px;
-        }
-        .juara-1 .ikon_medali {
-            font-size: 3.1rem;
-        }
-        .nama_juara {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: #ffffff;
-            word-break: break-word;
-            margin-bottom: 4px;
-        }
-        .skor_juara {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #FFD700;
-        }
-        .tiang_podium {
-            width: 100%;
-            border-radius: 12px 12px 0 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            color: white;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-            box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.25), inset 0 4px 0 rgba(255, 255, 255, 0.35);
-            transform-origin: bottom;
-            animation: naikPodium 0.6s ease-out both;
-        }
-        .juara-1 .tiang_podium {
-            height: 230px;
-            background: linear-gradient(180deg, #FFD700 0%, #E6A100 100%);
-            font-size: 3.5rem;
-            animation-delay: 0.45s;
-        }
-        .juara-2 .tiang_podium {
-            height: 170px;
-            background: linear-gradient(180deg, #E2E6EA 0%, #8C96A0 100%);
-            font-size: 2.8rem;
-            animation-delay: 0.25s;
-        }
-        .juara-3 .tiang_podium {
-            height: 125px;
-            background: linear-gradient(180deg, #E39558 0%, #9E5523 100%);
-            font-size: 2.4rem;
-            animation-delay: 0.05s;
-        }
-        .label_peringkat {
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            opacity: 0.9;
-            margin-top: 4px;
-        }
-        .pesan_kosong {
-            background: rgba(255, 255, 255, 0.12);
-            padding: 1.5rem 2rem;
-            border-radius: 12px;
-            font-size: 1.15rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-top: 1rem;
-        }
-        .aksi_podium {
-            margin-top: 2rem;
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        @keyframes naikPodium {
-            from { transform: scaleY(0); opacity: 0; }
-            to { transform: scaleY(1); opacity: 1; }
-        }
-        @keyframes munculKartu {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        @media (max-width: 680px) {
-            .panggung_podium {
-                gap: 10px;
-                min-height: 320px;
-            }
-            .juara-1 .tiang_podium { height: 185px; font-size: 2.5rem; }
-            .juara-2 .tiang_podium { height: 140px; font-size: 2.1rem; }
-            .juara-3 .tiang_podium { height: 105px; font-size: 1.8rem; }
-            .nama_juara { font-size: 1.05rem; }
-        }
-
-        /* Peningkatan visual tambahan untuk podium */
-        .juara-1 .ikon_medali {
-            display: inline-block;
-            animation: goyangMahkota 2.2s ease-in-out infinite;
-        }
-        .juara-1 .tiang_podium {
-            position: relative;
-            overflow: hidden;
-        }
-        .juara-1 .tiang_podium::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -75%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-            transform: skewX(-20deg);
-            animation: kilauPodium 3.5s ease-in-out infinite;
-        }
-        @keyframes goyangMahkota {
-            0%, 100% { transform: translateY(0) rotate(-3deg); }
-            50% { transform: translateY(-5px) rotate(3deg); }
-        }
-        @keyframes kilauPodium {
-            0%, 60% { left: -75%; }
-            100% { left: 130%; }
-        }
-
-        /* === PENINGKATAN LANJUTAN PODIUM === */
-        #confettiCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 5;
-        }
-        header, .podium_page {
-            position: relative;
-            z-index: 10;
-        }
-        .juara-1 {
-            position: relative;
-        }
-        .juara-1::before {
-            content: '';
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 240px;
-            height: 240px;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.28) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: -1;
-        }
-        .peringkat_lainnya_wrap {
-            width: 100%;
-            max-width: 720px;
-            margin-top: 2rem;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 16px;
-            padding: 1.2rem 1.4rem;
-            text-align: left;
-        }
-        .peringkat_lainnya_judul {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.05rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 0.85rem;
-            text-align: center;
-        }
-        .peringkat_lainnya_list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 10px;
-        }
-        .item_peringkat_lain {
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-        .item_peringkat_lain span:last-child {
-            color: #FFD700;
-        }
-    </style>
 </head>
 <body>
     <canvas id="confettiCanvas"></canvas>
@@ -280,14 +16,16 @@
             <a href="/" class="tombol_mini">🏠 Beranda</a>
             <a href="/host.html" class="tombol_mini">🎛️ Host</a>
             <a href="/player.html" class="tombol_mini">📱 Pemain</a>
+            <button type="button" class="tombol_mini" data-theme-toggle data-theme-compact="1" title="Mode Kontras Proyektor">🌙 Standar</button>
+            <button type="button" id="btnToggleMusicPodium" class="tombol_mini" title="Musik Latar (/music)">🎵 Lagu: ON</button>
+            <button type="button" id="btnToggleSfxPodium" class="tombol_mini" title="Sound Effect">🔊 SFX: ON</button>
         </div>
     </header>
     <main class="podium_page">
         <h2 class="podium_header_judul">🏆 Podium Pemenang 🏆</h2>
         <p class="podium_subjudul">3 Pemain dengan Poin Tertinggi</p>
 
-        <section id="panggungPodium" class="panggung_podium" style="background: transparent; box-shadow: none; padding: 0; margin-bottom: 0;">
-            <!-- Peringkat 2 (Kiri) -->
+        <section id="panggungPodium" class="panggung_podium">
             <div class="kolom_juara juara-2" id="slotJuara2">
                 <div class="kartu_pemain_podium">
                     <div class="ikon_medali">🥈</div>
@@ -300,7 +38,6 @@
                 </div>
             </div>
 
-            <!-- Peringkat 1 (Tengah - Tertinggi) -->
             <div class="kolom_juara juara-1" id="slotJuara1">
                 <div class="kartu_pemain_podium">
                     <div class="ikon_medali">👑</div>
@@ -313,7 +50,6 @@
                 </div>
             </div>
 
-            <!-- Peringkat 3 (Kanan) -->
             <div class="kolom_juara juara-3" id="slotJuara3">
                 <div class="kartu_pemain_podium">
                     <div class="ikon_medali">🥉</div>
@@ -343,166 +79,8 @@
         </div>
     </main>
 
-    <script>
-        const socket = io();
-        const panggungPodium = document.getElementById('panggungPodium');
-        const infoKosong = document.getElementById('infoKosong');
-        const peringkatLainnyaWrap = document.getElementById('peringkatLainnyaWrap');
-        const listPeringkatLainnya = document.getElementById('listPeringkatLainnya');
-        let lastCelebratedKey = '';
-
-        // === KONFETI CANVAS & FANFARE PODIUM ===
-        const confettiCanvas = document.getElementById('confettiCanvas');
-        const confettiCtx = confettiCanvas.getContext('2d');
-        let confettiPieces = [];
-        let confettiRaf = null;
-
-        function resizeConfetti() {
-            confettiCanvas.width = window.innerWidth;
-            confettiCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeConfetti);
-        resizeConfetti();
-
-        function launchConfetti() {
-            const colors = ['#FFD700', '#FF3A20', '#06BEE1', '#6BD425', '#F49F0A', '#ffffff'];
-            for (let i = 0; i < 120; i++) {
-                confettiPieces.push({
-                    x: Math.random() * confettiCanvas.width,
-                    y: -20 - Math.random() * confettiCanvas.height * 0.4,
-                    w: 7 + Math.random() * 6,
-                    h: 10 + Math.random() * 8,
-                    vx: (Math.random() - 0.5) * 3.5,
-                    vy: 2.5 + Math.random() * 4,
-                    rot: Math.random() * Math.PI * 2,
-                    vrot: (Math.random() - 0.5) * 0.16,
-                    color: colors[i % colors.length],
-                    life: 260 + Math.random() * 120
-                });
-            }
-            if (!confettiRaf) animateConfetti();
-        }
-
-        function animateConfetti() {
-            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-            confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < confettiCanvas.height + 40);
-            for (const p of confettiPieces) {
-                p.x += p.vx;
-                p.y += p.vy;
-                p.rot += p.vrot;
-                p.life--;
-                confettiCtx.save();
-                confettiCtx.translate(p.x, p.y);
-                confettiCtx.rotate(p.rot);
-                confettiCtx.fillStyle = p.color;
-                confettiCtx.globalAlpha = Math.min(1, p.life / 45);
-                confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                confettiCtx.restore();
-            }
-            if (confettiPieces.length > 0) {
-                confettiRaf = requestAnimationFrame(animateConfetti);
-            } else {
-                confettiRaf = null;
-            }
-        }
-
-        function playFanfare() {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            const ctx = new Ctx();
-            const notes = [523.25, 659.25, 783.99, 1046.5];
-            notes.forEach((freq, idx) => {
-                const osc = ctx.createOscillator();
-                const g = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
-                g.gain.setValueAtTime(0.14, ctx.currentTime + idx * 0.12);
-                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.35);
-                osc.connect(g); g.connect(ctx.destination);
-                osc.start(ctx.currentTime + idx * 0.12);
-                osc.stop(ctx.currentTime + idx * 0.12 + 0.35);
-            });
-        }
-
-        function replayPodiumAnimation() {
-            document.querySelectorAll('#panggungPodium .kartu_pemain_podium, #panggungPodium .tiang_podium').forEach(el => {
-                el.style.animation = 'none';
-                void el.offsetWidth;
-                el.style.animation = '';
-            });
-            launchConfetti();
-            playFanfare();
-        }
-
-        document.getElementById('btnRayakanPodium').addEventListener('click', replayPodiumAnimation);
-        document.getElementById('btnFullscreenPodium').addEventListener('click', () => {
-            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-            else document.exitFullscreen().catch(() => {});
-        });
-
-        function renderTop3(leaderboard) {
-            const list = Array.isArray(leaderboard) ? leaderboard : [];
-            const sorted = [...list].sort((a, b) => b.score - a.score);
-
-            if (sorted.length === 0) {
-                panggungPodium.classList.add('layar_sembunyi');
-                infoKosong.classList.remove('layar_sembunyi');
-                peringkatLainnyaWrap.classList.add('layar_sembunyi');
-                return;
-            }
-
-            panggungPodium.classList.remove('layar_sembunyi');
-            infoKosong.classList.add('layar_sembunyi');
-
-            [1, 2, 3].forEach((rank) => {
-                const player = sorted[rank - 1];
-                const slot = document.getElementById(`slotJuara${rank}`);
-                const namaEl = document.getElementById(`namaJuara${rank}`);
-                const skorEl = document.getElementById(`skorJuara${rank}`);
-                if (player) {
-                    slot.style.visibility = 'visible';
-                    namaEl.textContent = player.name;
-                    skorEl.textContent = `${player.score} Pts`;
-                } else {
-                    slot.style.visibility = 'hidden';
-                    namaEl.textContent = '-';
-                    skorEl.textContent = '0 Pts';
-                }
-            });
-
-            const others = sorted.slice(3);
-            listPeringkatLainnya.innerHTML = '';
-            if (others.length > 0) {
-                peringkatLainnyaWrap.classList.remove('layar_sembunyi');
-                others.forEach((p, idx) => {
-                    const row = document.createElement('div');
-                    row.className = 'item_peringkat_lain';
-                    const left = document.createElement('span');
-                    left.textContent = `#${idx + 4} ${p.name}`;
-                    const right = document.createElement('span');
-                    right.textContent = `${p.score} Pts`;
-                    row.appendChild(left);
-                    row.appendChild(right);
-                    listPeringkatLainnya.appendChild(row);
-                });
-            } else {
-                peringkatLainnyaWrap.classList.add('layar_sembunyi');
-            }
-
-            const key = sorted.slice(0, 3).map(p => `${p.name}:${p.score}`).join('|');
-            if (key && key !== lastCelebratedKey) {
-                lastCelebratedKey = key;
-                launchConfetti();
-            }
-        }
-
-        socket.emit('get-podium');
-        socket.on('podium-data', renderTop3);
-        socket.on('quiz-finished', renderTop3);
-        socket.on('update-players', (playersObj) => {
-            const arr = Object.entries(playersObj || {}).map(([id, data]) => ({ id, ...data }));
-            renderTop3(arr);
-        });
-    </script>
+    <script src="/js/shared/audio.js"></script>
+    <script src="/js/shared/ui.js"></script>
+    <script src="/js/podium.js"></script>
 </body>
 </html>
